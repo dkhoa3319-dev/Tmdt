@@ -11,7 +11,7 @@ const supabase = createClient(
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { customerName, customerPhone, shippingAddress, note, paymentMethod, items, couponCode, userId } = body;
+    const { customerName, customerPhone, customerEmail, shippingAddress, note, paymentMethod, items, couponCode, userId } = body;
 
     if (!customerName || !customerPhone || !shippingAddress || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ error: 'Thông tin đặt hàng không đầy đủ' }, { status: 400 });
@@ -90,7 +90,35 @@ export async function POST(req: NextRequest) {
       paymentUrl = `${process.env.VNPAY_URL}?${vnpParams.toString()}&vnp_SecureHash=${hmac}`;
     }
 
-    return NextResponse.json({ order, paymentUrl }, { status: 201 });
+    // Auto-send order confirmation email via Resend API when configured
+    let emailSent = false;
+    if (customerEmail && process.env.RESEND_API_KEY) {
+      try {
+        const rowsHtml = items.map((it: any) =>
+          `<li><strong>${it.name}</strong> (${it.deviceModel}) x ${it.quantity} — ${(Number(it.unitPrice) * Number(it.quantity)).toLocaleString('vi-VN')}đ</li>`
+        ).join('');
+        const mailRes = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${process.env.RESEND_API_KEY}`
+          },
+          body: JSON.stringify({
+            from: process.env.ORDER_FROM_EMAIL || 'CASE STUDIO <orders@casestudio.vn>',
+            to: [customerEmail],
+            subject: `Xác nhận đơn hàng ${orderCode} — CASE STUDIO`,
+            html: `<h2>Cảm ơn ${customerName} đã đặt hàng tại CASE STUDIO!</h2>
+              <p>Mã đơn hàng: <strong>${orderCode}</strong></p>
+              <ul>${rowsHtml}</ul>
+              <p><strong>Tổng thanh toán:</strong> ${totalAmount.toLocaleString('vi-VN')}đ (${paymentMethod})</p>
+              <p><strong>Địa chỉ giao hàng:</strong> ${shippingAddress}</p>`
+          })
+        });
+        emailSent = mailRes.ok;
+      } catch (e) {}
+    }
+
+    return NextResponse.json({ order, paymentUrl, emailSent }, { status: 201 });
   } catch (err) {
     return NextResponse.json({ error: 'Không thể tạo đơn hàng' }, { status: 500 });
   }
