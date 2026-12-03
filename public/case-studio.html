@@ -207,51 +207,52 @@
   <!-- MAIN DYNAMIC VIEW CONTAINER -->
   <main id="app-root" class="min-h-[75vh]"></main>
 
-  <!-- FOOTER -->
-  <footer id="store-footer" class="bg-[#0A0A0A] text-neutral-300 mt-20 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
-      <div class="space-y-4">
-        <div class="flex items-center gap-2">
-          <span id="footer-logo-box" class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center font-black text-sm overflow-hidden shrink-0">CS</span>
-          <span id="footer-brand-name" class="font-extrabold text-white text-lg tracking-tight">CASE STUDIO</span>
+  <!-- FOOTER (NEO-BRUTALIST POP PASTEL THEME) -->
+  <footer id="store-footer" class="mt-20 px-4 sm:px-6 pb-8 transition-colors">
+    <div id="store-footer-card" class="max-w-7xl mx-auto neo-box rounded-[2rem] bg-[#FFF7D6] text-[#141414] overflow-hidden transition-colors">
+      <div class="px-6 sm:px-10 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span id="footer-logo-box" class="w-9 h-9 rounded-xl bg-[#141414] text-white border-2 border-[#141414] shadow-[2px_2px_0_#141414] flex items-center justify-center font-black text-sm overflow-hidden shrink-0">CS</span>
+            <span id="footer-brand-name" class="font-black text-xl tracking-tight">CASE STUDIO</span>
+          </div>
+          <p id="footer-desc" class="text-sm leading-relaxed font-medium opacity-80">Nền tảng ốp lưng điện thoại &amp; iPad cao cấp kết hợp phòng thiết kế cá nhân hóa 2D/3D trực tuyến hàng đầu Việt Nam.</p>
+          <div class="flex items-center gap-2.5 pt-1">
+            <button type="button" onclick="showToast('Kết nối Facebook: facebook.com/casestudio.vn')" class="neo-pill w-10 h-10 rounded-full bg-[#8FD8FF] text-[#141414] flex items-center justify-center" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4"></i></button>
+            <button type="button" onclick="showToast('Kết nối Instagram: @casestudio.vn')" class="neo-pill w-10 h-10 rounded-full bg-[#FF9BD2] text-[#141414] flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></button>
+            <button type="button" onclick="showToast('Kết nối YouTube: ' + getBrandName() + ' Official')" class="neo-pill w-10 h-10 rounded-full bg-[#FFE055] text-[#141414] flex items-center justify-center" aria-label="YouTube"><i data-lucide="youtube" class="w-4 h-4"></i></button>
+          </div>
         </div>
-        <p id="footer-desc" class="text-sm text-neutral-400 leading-relaxed">Nền tảng ốp lưng điện thoại &amp; iPad cao cấp kết hợp phòng thiết kế cá nhân hóa 2D/3D trực tuyến hàng đầu Việt Nam.</p>
-        <div class="flex items-center gap-3 pt-1">
-          <button type="button" onclick="showToast('Kết nối Facebook: facebook.com/casestudio.vn')" class="w-9 h-9 rounded-full bg-neutral-800 hover:bg-[#FF4D2D] text-white flex items-center justify-center transition"><i data-lucide="facebook" class="w-4 h-4"></i></button>
-          <button type="button" onclick="showToast('Kết nối Instagram: @casestudio.vn')" class="w-9 h-9 rounded-full bg-neutral-800 hover:bg-[#FF4D2D] text-white flex items-center justify-center transition"><i data-lucide="instagram" class="w-4 h-4"></i></button>
-          <button type="button" onclick="showToast('Kết nối YouTube: CASE STUDIO Official')" class="w-9 h-9 rounded-full bg-neutral-800 hover:bg-[#FF4D2D] text-white flex items-center justify-center transition"><i data-lucide="youtube" class="w-4 h-4"></i></button>
+        <div>
+          <h4 class="inline-block px-3.5 py-1 rounded-full bg-[#FFE055] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] font-black mb-4 text-xs uppercase tracking-wider">✦ Mua sắm</h4>
+          <ul class="space-y-2.5 text-sm font-semibold">
+            <li><button type="button" onclick="navigate('phone')" class="hover:underline underline-offset-4 transition">Ốp lưng điện thoại</button></li>
+            <li><button type="button" onclick="navigate('ipad')" class="hover:underline underline-offset-4 transition">Ốp lưng iPad</button></li>
+            <li><button type="button" onclick="navigate('collections')" class="hover:underline underline-offset-4 transition">Bộ sưu tập phong cách</button></li>
+            <li class="pt-1"><button type="button" id="footer-studio-link" onclick="navigate('studio')" class="neo-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FF9BD2] text-[#141414] text-xs font-black">Custom Case Studio 2D/3D</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="inline-block px-3.5 py-1 rounded-full bg-[#8FD8FF] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] font-black mb-4 text-xs uppercase tracking-wider">✦ Chính sách &amp; Hỗ trợ</h4>
+          <ul class="space-y-2.5 text-sm font-semibold">
+            <li><button type="button" onclick="navigate('tracking')" class="hover:underline underline-offset-4 transition">Tra cứu &amp; theo dõi đơn hàng</button></li>
+            <li><button type="button" onclick="openPolicyModal('shipping')" class="hover:underline underline-offset-4 transition">Chính sách vận chuyển</button></li>
+            <li><button type="button" onclick="openPolicyModal('warranty')" class="hover:underline underline-offset-4 transition">Bảo hành &amp; Đổi trả 30 ngày</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="inline-block px-3.5 py-1 rounded-full bg-[#C8B6FF] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] font-black mb-4 text-xs uppercase tracking-wider">✦ Liên hệ</h4>
+          <ul class="space-y-3 text-sm font-semibold">
+            <li class="flex items-start gap-2.5"><span class="w-7 h-7 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i></span><span>68 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</span></li>
+            <li class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-3.5 h-3.5"></i></span><span>Hotline: 1900 8868 (8:30 – 21:30)</span></li>
+            <li class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-3.5 h-3.5"></i></span><span>cskh@casestudio.vn</span></li>
+            <li class="pt-1"><button type="button" onclick="navigate('admin')" class="neo-pill text-xs px-4 py-2 rounded-full bg-[#FCFBF2] text-[#141414] font-extrabold">Đăng nhập Quản trị (/admin)</button></li>
+          </ul>
         </div>
       </div>
-      <div>
-        <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Mua sắm</h4>
-        <ul class="space-y-2.5 text-sm">
-          <li><button type="button" onclick="navigate('phone')" class="hover:text-white transition">Ốp lưng điện thoại</button></li>
-          <li><button type="button" onclick="navigate('ipad')" class="hover:text-white transition">Ốp lưng iPad</button></li>
-          <li><button type="button" onclick="navigate('collections')" class="hover:text-white transition">Bộ sưu tập phong cách</button></li>
-          <li><button type="button" onclick="navigate('studio')" class="hover:text-white transition text-[#FF4D2D]">Custom Case Studio 2D/3D</button></li>
-        </ul>
+      <div id="footer-copyright" class="border-t-2 border-[#141414] bg-[#FCFBF2] text-[#141414] py-4 px-6 text-center text-xs font-extrabold">
+        © 2026 CASE STUDIO Vietnam. Thiết kế tối giản, bảo vệ tối đa.
       </div>
-      <div>
-        <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Chính sách &amp; Hỗ trợ</h4>
-        <ul class="space-y-2.5 text-sm">
-          <li><button type="button" onclick="navigate('tracking')" class="hover:text-white transition">Tra cứu &amp; theo dõi đơn hàng</button></li>
-          <li><button type="button" onclick="openPolicyModal('shipping')" class="hover:text-white transition">Chính sách vận chuyển</button></li>
-          <li><button type="button" onclick="openPolicyModal('warranty')" class="hover:text-white transition">Bảo hành &amp; Đổi trả 30 ngày</button></li>
-          <li><button type="button" onclick="openConfigModal()" class="hover:text-white transition">Cấu hình API &amp; Bảo mật</button></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Liên hệ</h4>
-        <ul class="space-y-2.5 text-sm text-neutral-400">
-          <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-0.5 text-[#FF4D2D] shrink-0"></i> 68 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</li>
-          <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-[#FF4D2D] shrink-0"></i> Hotline: 1900 8868 (8:30 – 21:30)</li>
-          <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-[#FF4D2D] shrink-0"></i> cskh@casestudio.vn</li>
-          <li class="pt-2"><button type="button" onclick="navigate('admin')" class="text-xs px-3 py-1.5 rounded-full border border-neutral-700 hover:border-white text-neutral-300 hover:text-white transition">Đăng nhập Quản trị (/admin)</button></li>
-        </ul>
-      </div>
-    </div>
-    <div class="border-t border-neutral-800 py-5 px-4 text-center text-xs text-neutral-500">
-      © 2026 CASE STUDIO Vietnam. Thiết kế tối giản, bảo vệ tối đa.
     </div>
   </footer>
 
@@ -284,12 +285,11 @@
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-full bg-[#FF4D2D] flex items-center justify-center"><i data-lucide="bot" class="w-5 h-5"></i></div>
           <div>
-            <div class="font-bold text-sm leading-tight">Trợ lý AI CASE STUDIO</div>
+            <div id="chat-brand-title" class="font-bold text-sm leading-tight">Trợ lý AI CASE STUDIO</div>
             <div id="chat-mode-badge" class="text-[11px] text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Đang trực tuyến • Tư vấn 24/7</div>
           </div>
         </div>
         <div class="flex items-center gap-1">
-          <button type="button" onclick="openConfigModal()" title="Cấu hình AI API Key" class="p-1.5 rounded-lg hover:bg-neutral-800 text-neutral-300"><i data-lucide="settings" class="w-4 h-4"></i></button>
           <button type="button" onclick="toggleChatbot(false)" class="p-1.5 rounded-lg hover:bg-neutral-800 text-neutral-300"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
       </div>
@@ -394,7 +394,7 @@
         heroTextColor: '#141414',
         accentColor: '#FFE055',
         promoBg: '#141414',
-        footerBg: '#141414',
+        footerBg: '#FFF7D6',
         heroMediaType: 'image', // 'image' | 'video'
         heroVideoUrl: '',
         heroVideoName: '',
@@ -646,6 +646,13 @@
             } else {
               parsed.theme = { ...getDefaultTheme(), ...pt };
             }
+            if (!parsed.theme._footerNeoMigrated) {
+              const curFbg = (parsed.theme.footerBg || '').toUpperCase();
+              if (!curFbg || curFbg === '#141414' || curFbg === '#0A0A0A') {
+                parsed.theme.footerBg = '#FFF7D6';
+              }
+              parsed.theme._footerNeoMigrated = true;
+            }
             if (!Array.isArray(parsed.adminChats) || !parsed.adminChats.length) {
               parsed.adminChats = [{
                 id: 'thread_default',
@@ -783,7 +790,7 @@
       chatTab: 'ai', // 'ai' | 'admin'
       activeAdminChatId: 'thread_default',
       chatHistory: [
-        { role: 'bot', text: 'Xin chào! Mình là trợ lý AI của CASE STUDIO. Bạn đang tìm ốp lưng cho dòng điện thoại/iPad nào hay muốn tự thiết kế mẫu ốp riêng?' }
+        { role: 'bot', isDefaultGreeting: true, text: `Xin chào! Mình là trợ lý AI của ${(DB && DB.theme && DB.theme.brandName) || 'CASE STUDIO'}. Bạn đang tìm ốp lưng cho dòng điện thoại/iPad nào hay muốn tự thiết kế mẫu ốp riêng?` }
       ]
     };
 
@@ -807,6 +814,10 @@
         else localStorage.removeItem('case_studio_uid_v1');
       } catch (e) {}
       updateNavBadges();
+    }
+
+    function getBrandName() {
+      return (DB && DB.theme && DB.theme.brandName && DB.theme.brandName.trim()) ? DB.theme.brandName.trim() : 'CASE STUDIO';
     }
 
     function formatVND(n) {
@@ -954,20 +965,41 @@
           el.style.backgroundColor = 'transparent';
           el.innerHTML = `<img src="${escapeHtml(t.logoImage.trim())}" alt="Logo" class="w-full h-full object-contain" />`;
         } else {
-          el.style.backgroundColor = isFooter ? '#FFFFFF' : (t.logoBg || '#0A0A0A');
-          el.style.color = isFooter ? '#0A0A0A' : '#FFFFFF';
+          el.style.backgroundColor = t.logoBg || '#141414';
+          el.style.color = '#FFFFFF';
           el.textContent = (t.logoText || 'CS').slice(0, 4);
         }
       };
       renderLogoInto(document.getElementById('store-logo-box'), false);
       renderLogoInto(document.getElementById('footer-logo-box'), true);
 
+      const brand = getBrandName();
+      document.title = `${brand} — Ốp Lưng Điện Thoại, iPad & Tự Thiết Kế 2D/3D`;
       const brandEl = document.getElementById('store-brand-name');
-      if (brandEl) brandEl.textContent = t.brandName;
+      if (brandEl) brandEl.textContent = brand;
       const footerBrand = document.getElementById('footer-brand-name');
-      if (footerBrand) footerBrand.textContent = t.brandName;
-      const footerEl = document.getElementById('store-footer');
-      if (footerEl) footerEl.style.backgroundColor = t.footerBg;
+      if (footerBrand) footerBrand.textContent = brand;
+      const footerStudioLink = document.getElementById('footer-studio-link');
+      if (footerStudioLink) footerStudioLink.textContent = `Custom ${brand} 2D/3D`;
+      const footerCopy = document.getElementById('footer-copyright');
+      if (footerCopy) footerCopy.textContent = `© 2026 ${brand} Vietnam. Thiết kế tối giản, bảo vệ tối đa.`;
+      const chatBrandTitle = document.getElementById('chat-brand-title');
+      if (chatBrandTitle) chatBrandTitle.textContent = `Trợ lý AI ${brand}`;
+      if (state.chatHistory && state.chatHistory.length && state.chatHistory[0].isDefaultGreeting) {
+        state.chatHistory[0].text = `Xin chào! Mình là trợ lý AI của ${brand}. Bạn đang tìm ốp lưng cho dòng điện thoại/iPad nào hay muốn tự thiết kế mẫu ốp riêng?`;
+      }
+      const footerCard = document.getElementById('store-footer-card');
+      if (footerCard) {
+        const fbg = t.footerBg || '#FFF7D6';
+        footerCard.style.backgroundColor = fbg;
+        const hex = fbg.replace('#', '');
+        let isDarkFooter = false;
+        if (hex.length === 6) {
+          const lum = (0.299 * parseInt(hex.slice(0,2),16) + 0.587 * parseInt(hex.slice(2,4),16) + 0.114 * parseInt(hex.slice(4,6),16));
+          isDarkFooter = lum < 120;
+        }
+        footerCard.style.color = isDarkFooter ? '#FFFFFF' : '#141414';
+      }
       const footerDesc = document.getElementById('footer-desc');
       if (footerDesc) footerDesc.textContent = t.footerDesc;
     }
@@ -1027,30 +1059,30 @@
       const modelList = f.brand ? active.filter(d => d.brand === f.brand).map(d => d.model) : [];
 
       return `
-        <div class="bg-white rounded-2xl shadow-xl border border-neutral-200 p-4 sm:p-6">
+        <div class="neo-card bg-[#FFF7D6] rounded-3xl p-4 sm:p-6">
           <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
             <div class="flex items-center gap-2">
-              <h2 class="font-bold text-base sm:text-lg">Chọn ốp chuẩn xác theo thiết bị của bạn</h2>
+              <h2 class="font-black text-base sm:text-lg text-[#141414]">Chọn ốp chuẩn xác theo thiết bị của bạn</h2>
             </div>
-            <span class="text-xs text-neutral-500">Hỗ trợ ${active.length} phiên bản Điện thoại &amp; iPad</span>
+            <span class="px-3 py-1 rounded-full bg-[#FCFBF2] border-2 border-[#141414] shadow-[2px_2px_0_#141414] text-xs font-extrabold text-[#141414]">Hỗ trợ ${active.length} phiên bản Điện thoại &amp; iPad</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">Bước 1: Thương hiệu</label>
-              <select onchange="handleStepBrand(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-neutral-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black">
+              <label class="block text-[11px] font-black uppercase tracking-wider text-[#141414] mb-1.5">Bước 1: Thương hiệu</label>
+              <select onchange="handleStepBrand(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-sm font-bold shadow-[2px_2px_0_#141414] focus:outline-none">
                 <option value="">-- Chọn thương hiệu --</option>
                 ${brands.map(b => `<option value="${escapeHtml(b)}" ${f.brand === b ? 'selected' : ''}>${escapeHtml(b)}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 mb-1">Bước 2: Dòng sản phẩm</label>
-              <select onchange="handleStepModel(this.value)" ${!f.brand ? 'disabled' : ''} class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-neutral-200 text-sm font-medium disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-black">
+              <label class="block text-[11px] font-black uppercase tracking-wider text-[#141414] mb-1.5">Bước 2: Dòng sản phẩm</label>
+              <select onchange="handleStepModel(this.value)" ${!f.brand ? 'disabled' : ''} class="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-sm font-bold shadow-[2px_2px_0_#141414] disabled:opacity-50 focus:outline-none">
                 <option value="">-- Chọn dòng máy cụ thể --</option>
                 ${modelList.map(m => `<option value="${escapeHtml(m)}" ${f.model === m ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
               </select>
             </div>
             <div class="flex items-end gap-2">
-              <button type="button" onclick="applyQuickDeviceSearch()" class="flex-1 btn-accent py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-1.5">
+              <button type="button" onclick="applyQuickDeviceSearch()" class="flex-1 btn-accent py-2.5 px-4 rounded-full text-sm font-black flex items-center justify-center gap-1.5">
                 <i data-lucide="search" class="w-4 h-4"></i> Tìm ốp tương thích
               </button>
               ${(f.brand || f.model) ? `<button type="button" onclick="resetDeviceFilter()" title="Đặt lại" class="p-2.5 rounded-xl border border-neutral-200 hover:bg-neutral-100"><i data-lucide="rotate-ccw" class="w-4 h-4"></i></button>` : ''}
@@ -1094,31 +1126,31 @@
       const inStock = p.stock > 0;
       const discountPct = p.originalPrice > p.price ? Math.round((1 - p.price / p.originalPrice) * 100) : 0;
       return `
-        <article class="reveal group bg-white rounded-2xl border border-neutral-200/80 overflow-hidden card-lift flex flex-col">
-          <div class="relative aspect-[4/3] bg-[#F5F5F7] overflow-hidden cursor-pointer" onclick="openProductModal('${p.id}')">
+        <article class="reveal group neo-card bg-[#FCFBF2] rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] bg-[#FFF7D6] border-b-2 border-[#141414] overflow-hidden cursor-pointer" onclick="openProductModal('${p.id}')">
             <img src="${p.image}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-              ${p.bestseller ? '<span class="px-2.5 py-0.5 rounded-full bg-black text-white text-[10px] font-bold uppercase tracking-wider">Bán chạy</span>' : ''}
-              ${p.isNew ? '<span class="px-2.5 py-0.5 rounded-full bg-white/90 text-black text-[10px] font-bold uppercase tracking-wider shadow-xs">Mới</span>' : ''}
-              ${discountPct > 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#FF4D2D] text-white text-[10px] font-bold">-${discountPct}%</span>` : ''}
+              ${p.bestseller ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FFE055] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] text-[10px] font-black uppercase tracking-wider">Bán chạy</span>' : ''}
+              ${p.isNew ? '<span class="px-2.5 py-0.5 rounded-full bg-[#8FD8FF] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] text-[10px] font-black uppercase tracking-wider">Mới</span>' : ''}
+              ${discountPct > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-[#FF9BD2] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] text-[10px] font-black">-${discountPct}%</span>` : ''}
             </div>
-            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold ${inStock ? 'bg-white/90 text-emerald-700' : 'bg-red-100 text-red-700'}">
+            <span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full border-2 border-[#141414] text-[10px] font-black ${inStock ? 'bg-[#B7F07A] text-[#141414]' : 'bg-red-200 text-[#141414]'}">
               ${inStock ? `Còn ${p.stock} SP` : 'Hết hàng'}
             </span>
           </div>
           <div class="p-4 flex-1 flex flex-col">
-            <div class="flex items-center justify-between text-xs text-neutral-500 mb-1">
+            <div class="flex items-center justify-between text-xs font-bold text-neutral-600 mb-1.5">
               <span>${escapeHtml(p.style)} • ${escapeHtml(p.caseType)}</span>
-              <span class="flex items-center gap-0.5 font-semibold text-amber-500">★ ${p.rating} <span class="text-neutral-400 font-normal">(${p.reviewCount})</span></span>
+              <span class="flex items-center gap-0.5 font-black text-[#141414] bg-[#FFF7D6] px-2 py-0.5 rounded-full border border-[#141414]">★ ${p.rating} <span class="text-neutral-500 font-semibold">(${p.reviewCount})</span></span>
             </div>
-            <h3 onclick="openProductModal('${p.id}')" class="font-bold text-sm sm:text-base text-neutral-900 hover:text-[#FF4D2D] cursor-pointer line-clamp-2 mb-1.5">${escapeHtml(p.name)}</h3>
-            <p class="text-xs text-neutral-500 mb-3 line-clamp-1">${escapeHtml(p.material)} • ${escapeHtml(p.shockproof)}</p>
-            <div class="mt-auto pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
+            <h3 onclick="openProductModal('${p.id}')" class="font-black text-sm sm:text-base text-[#141414] hover:underline underline-offset-4 cursor-pointer line-clamp-2 mb-1.5">${escapeHtml(p.name)}</h3>
+            <p class="text-xs text-neutral-600 font-medium mb-3 line-clamp-1">${escapeHtml(p.material)} • ${escapeHtml(p.shockproof)}</p>
+            <div class="mt-auto pt-3 border-t-2 border-[#141414]/15 flex items-center justify-between gap-2">
               <div>
-                <div class="font-extrabold text-base text-black">${formatVND(p.price)}</div>
-                ${p.originalPrice > p.price ? `<div class="text-xs text-neutral-400 line-through">${formatVND(p.originalPrice)}</div>` : ''}
+                <div class="font-black text-base text-[#141414]">${formatVND(p.price)}</div>
+                ${p.originalPrice > p.price ? `<div class="text-xs text-neutral-400 line-through font-semibold">${formatVND(p.originalPrice)}</div>` : ''}
               </div>
-              <button type="button" onclick="openProductModal('${p.id}')" class="px-3.5 py-2 rounded-xl bg-black text-white text-xs font-semibold hover:bg-[#FF4D2D] transition">Xem chi tiết</button>
+              <button type="button" onclick="openProductModal('${p.id}')" class="neo-pill px-4 py-2 rounded-full bg-[#FFE055] hover:bg-[#FFD426] text-[#141414] text-xs font-black">Xem chi tiết</button>
             </div>
           </div>
         </article>
@@ -1173,7 +1205,7 @@
                     if (vSrc) {
                       return `<video src="${escapeHtml(vSrc)}" autoplay loop muted playsinline controls class="w-full aspect-video object-cover block"></video>`;
                     }
-                    return `<img src="${IMG.hero}" alt="CASE STUDIO Collection" class="w-full h-auto object-cover" />`;
+                    return `<img src="${IMG.hero}" alt="${escapeHtml(getBrandName())} Collection" class="w-full h-auto object-cover" />`;
                   })()}
                 </div>
                 <div class="inline-block px-4 py-1.5 rounded-full bg-[#C8B6FF] text-[#141414] border-2 border-[#141414] shadow-[3px_3px_0_#141414] text-xs font-extrabold -rotate-2 -mt-4 ml-4 relative z-20">
@@ -1210,7 +1242,7 @@
         <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
           <div class="reveal neo-box bg-[#8FD8FF] text-[#141414] rounded-[28px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
             <div class="lg:col-span-6 p-7 sm:p-12 space-y-5">
-              <span class="inline-block px-3.5 py-1 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] text-xs font-extrabold uppercase tracking-wider shadow-[2px_2px_0_#141414]">✦ Custom Case Studio</span>
+              <span class="inline-block px-3.5 py-1 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] text-xs font-extrabold uppercase tracking-wider shadow-[2px_2px_0_#141414]">✦ Custom ${escapeHtml(getBrandName())}</span>
               <h2 class="text-3xl sm:text-4xl font-black leading-tight">Biến khoảnh khắc của riêng bạn thành tác phẩm ốp lưng ♡</h2>
               <p class="text-[#141414]/85 text-sm sm:text-base leading-relaxed font-medium">
                 Tải ảnh trực tiếp từ máy, chọn màu nền, màu viền, thêm chữ nghệ thuật &amp; sticker siêu xinh rồi đặt in UV sắc nét chỉ trong vài chạm.
@@ -1227,7 +1259,7 @@
                 if (sv) {
                   return `<video src="${escapeHtml(sv)}" autoplay loop muted playsinline controls class="w-full h-full object-cover min-h-[280px] block"></video>`;
                 }
-                return `<img src="${IMG.studioPromo}" alt="Custom Case Studio" class="w-full h-full object-cover min-h-[280px]" />`;
+                return `<img src="${IMG.studioPromo}" alt="Custom ${escapeHtml(getBrandName())}" class="w-full h-full object-cover min-h-[280px]" />`;
               })()}
             </div>
           </div>
@@ -1268,7 +1300,7 @@
         <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-20">
           <div class="mb-8">
             <span class="text-xs font-bold uppercase tracking-widest text-neutral-500">Đánh giá thực tế</span>
-            <h2 class="text-2xl sm:text-3xl font-black mt-1">Khách hàng nói gì về CASE STUDIO</h2>
+            <h2 class="text-2xl sm:text-3xl font-black mt-1">Khách hàng nói gì về ${escapeHtml(getBrandName())}</h2>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             ${DB.reviews.slice(0, 4).map(r => {
@@ -1281,7 +1313,7 @@
                   </div>
                   <div class="mt-4 pt-3 border-t border-neutral-100">
                     <div class="font-bold text-xs text-black">${escapeHtml(r.author)}</div>
-                    <div class="text-[11px] text-neutral-400">${prod ? escapeHtml(prod.name) : 'CASE STUDIO'} • ${r.date}</div>
+                    <div class="text-[11px] text-neutral-400">${prod ? escapeHtml(prod.name) : escapeHtml(getBrandName())} • ${r.date}</div>
                   </div>
                 </div>
               `;
@@ -1359,7 +1391,7 @@
       const autoBrands = [...new Set(
         (cur.compatibleModels || []).map(m => (DB.devices.find(d => d.model === m) || {}).brand).filter(Boolean)
       )].join(', ');
-      const brandLabel = (cur.brand && cur.brand.trim()) ? cur.brand.trim() : (autoBrands || 'CASE STUDIO');
+      const brandLabel = (cur.brand && cur.brand.trim()) ? cur.brand.trim() : (autoBrands || getBrandName());
 
       return `
         <div id="lookbook-stage-root" class="lookbook-stage rounded-3xl overflow-hidden shadow-2xl border ${borderCol} grid grid-cols-1 lg:grid-cols-12" style="background-color:${theme.bg};">
@@ -1495,7 +1527,7 @@
         const autoBrands = [...new Set(
           (cur.compatibleModels || []).map(m => (DB.devices.find(d => d.model === m) || {}).brand).filter(Boolean)
         )].join(', ');
-        const brandLabel = (cur.brand && cur.brand.trim()) ? cur.brand.trim() : (autoBrands || 'CASE STUDIO');
+        const brandLabel = (cur.brand && cur.brand.trim()) ? cur.brand.trim() : (autoBrands || getBrandName());
         panel.style.backgroundColor = theme.panel;
         panel.className = `lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l ${borderCol} ${textMain}`;
         panel.innerHTML = `
@@ -1649,7 +1681,7 @@
     function renderCatalogView() {
       const f = state.catalogFilter;
       const filtered = getFilteredProducts();
-      const title = state.route === 'phone' ? 'Ốp Lưng Điện Thoại' : state.route === 'ipad' ? 'Ốp Lưng & Bao Da iPad' : 'Bộ Sưu Tập CASE STUDIO';
+      const title = state.route === 'phone' ? 'Ốp Lưng Điện Thoại' : state.route === 'ipad' ? 'Ốp Lưng & Bao Da iPad' : `Bộ Sưu Tập ${getBrandName()}`;
 
       const materials = [...new Set(DB.products.map(p => p.material))];
       const colors = [...new Set(DB.products.map(p => p.color))];
@@ -1658,27 +1690,28 @@
       const shockLevels = [...new Set(DB.products.map(p => p.shockproof))];
 
       return `
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <h1 class="text-3xl sm:text-4xl font-black tracking-tight">${title}</h1>
-              <p class="text-sm text-neutral-500 mt-1">
-                ${f.model ? `Đang hiển thị các mẫu ốp tương thích chính xác với <strong class="text-black">${escapeHtml(f.model)}</strong>` : 'Chọn thương hiệu và dòng sản phẩm ở bộ lọc 2 bước bên dưới để xem đúng mẫu ốp tương thích.'}
+            <div class="space-y-1.5">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-[#8FD8FF] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] text-[11px] font-black uppercase tracking-wider">✦ Danh mục sản phẩm</span>
+              <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-[#141414]">${title}</h1>
+              <p class="text-sm text-neutral-600 font-medium mt-1">
+                ${f.model ? `Đang hiển thị các mẫu ốp tương thích chính xác với <strong class="text-[#141414]">${escapeHtml(f.model)}</strong>` : 'Chọn thương hiệu và dòng sản phẩm ở bộ lọc 2 bước bên dưới để xem đúng mẫu ốp tương thích.'}
               </p>
             </div>
             <div class="flex items-center gap-2">
-              <input type="text" value="${escapeHtml(f.search)}" oninput="updateCatalogFilter('search', this.value)" placeholder="Tìm tên mẫu ốp..." class="px-4 py-2.5 rounded-xl bg-[#F5F5F7] border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-black w-full sm:w-64" />
+              <input type="text" value="${escapeHtml(f.search)}" oninput="updateCatalogFilter('search', this.value)" placeholder="Tìm tên mẫu ốp..." class="px-4 py-2.5 rounded-full bg-[#FCFBF2] border-2 border-[#141414] shadow-[3px_3px_0_#141414] text-[#141414] text-sm font-bold focus:outline-none w-full sm:w-64" />
             </div>
           </div>
 
           <!-- 3-Step Device Compatibility Selector -->
           ${renderQuickDeviceBar()}
 
-          <!-- Advanced Attribute Filters -->
-          <div class="bg-[#F5F5F7] rounded-2xl p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 items-end">
+          <!-- Advanced Attribute Filters (NEO-BRUTALIST LAVENDER DOCK) -->
+          <div class="neo-card bg-[#C8B6FF]/45 rounded-3xl p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 items-end">
             <div>
-              <label class="block text-[11px] font-semibold text-neutral-500 mb-1">Giá tiền</label>
-              <select onchange="updateCatalogFilter('priceRange', this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-neutral-200 text-xs font-medium">
+              <label class="block text-[11px] font-black uppercase tracking-wider text-[#141414] mb-1.5">Giá tiền</label>
+              <select onchange="updateCatalogFilter('priceRange', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-xs font-bold shadow-[2px_2px_0_#141414]">
                 <option value="all" ${f.priceRange === 'all' ? 'selected' : ''}>Tất cả mức giá</option>
                 <option value="under300" ${f.priceRange === 'under300' ? 'selected' : ''}>Dưới 300.000đ</option>
                 <option value="300to500" ${f.priceRange === '300to500' ? 'selected' : ''}>300.000đ – 500.000đ</option>
@@ -1686,53 +1719,53 @@
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-neutral-500 mb-1">Chất liệu</label>
-              <select onchange="updateCatalogFilter('material', this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-neutral-200 text-xs font-medium">
+              <label class="block text-[11px] font-black uppercase tracking-wider text-[#141414] mb-1.5">Chất liệu</label>
+              <select onchange="updateCatalogFilter('material', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-xs font-bold shadow-[2px_2px_0_#141414]">
                 <option value="">Tất cả chất liệu</option>
                 ${materials.map(m => `<option value="${escapeHtml(m)}" ${f.material === m ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-neutral-500 mb-1">Màu sắc</label>
-              <select onchange="updateCatalogFilter('color', this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-neutral-200 text-xs font-medium">
+              <label class="block text-[11px] font-black uppercase tracking-wider text-[#141414] mb-1.5">Màu sắc</label>
+              <select onchange="updateCatalogFilter('color', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-xs font-bold shadow-[2px_2px_0_#141414]">
                 <option value="">Tất cả màu</option>
                 ${colors.map(c => `<option value="${escapeHtml(c)}" ${f.color === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-neutral-500 mb-1">Phong cách</label>
-              <select onchange="updateCatalogFilter('style', this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-neutral-200 text-xs font-medium">
+              <label class="block text-[11px] font-black uppercase tracking-wider text-[#141414] mb-1.5">Phong cách</label>
+              <select onchange="updateCatalogFilter('style', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-xs font-bold shadow-[2px_2px_0_#141414]">
                 <option value="">Tất cả phong cách</option>
                 ${styles.map(s => `<option value="${escapeHtml(s)}" ${f.style === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-neutral-500 mb-1">Loại ốp</label>
-              <select onchange="updateCatalogFilter('caseType', this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-neutral-200 text-xs font-medium">
+              <label class="block text-[11px] font-black uppercase tracking-wider text-[#141414] mb-1.5">Loại ốp</label>
+              <select onchange="updateCatalogFilter('caseType', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-xs font-bold shadow-[2px_2px_0_#141414]">
                 <option value="">Tất cả loại ốp</option>
                 ${caseTypes.map(t => `<option value="${escapeHtml(t)}" ${f.caseType === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-neutral-500 mb-1">Chống sốc</label>
-              <select onchange="updateCatalogFilter('shockproof', this.value)" class="w-full px-3 py-2 rounded-xl bg-white border border-neutral-200 text-xs font-medium">
+              <label class="block text-[11px] font-black uppercase tracking-wider text-[#141414] mb-1.5">Chống sốc</label>
+              <select onchange="updateCatalogFilter('shockproof', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-xs font-bold shadow-[2px_2px_0_#141414]">
                 <option value="">Tất cả cấp độ</option>
                 ${shockLevels.map(s => `<option value="${escapeHtml(s)}" ${f.shockproof === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
               </select>
             </div>
             <div>
-              <button type="button" onclick="clearAllCatalogFilters()" class="w-full py-2 px-3 rounded-xl bg-black text-white text-xs font-bold hover:bg-[#FF4D2D] transition">Xóa bộ lọc (${filtered.length})</button>
+              <button type="button" onclick="clearAllCatalogFilters()" class="neo-pill w-full py-2.5 px-3 rounded-full bg-[#FF9BD2] text-[#141414] text-xs font-black">Xóa bộ lọc (${filtered.length})</button>
             </div>
           </div>
 
           <!-- Product Grid -->
           ${filtered.length === 0 ? `
-            <div class="text-center py-16 bg-[#F5F5F7] rounded-3xl">
-              <p class="font-bold text-lg">Không tìm thấy mẫu ốp phù hợp với bộ lọc hiện tại</p>
-              <p class="text-sm text-neutral-500 mt-1">Thử nới lỏng bộ lọc hoặc tự thiết kế mẫu ốp riêng cho máy của bạn!</p>
-              <div class="flex justify-center gap-3 mt-5">
-                <button type="button" onclick="clearAllCatalogFilters()" class="px-5 py-2.5 rounded-full bg-black text-white text-sm font-semibold">Xem lại tất cả</button>
-                <button type="button" onclick="navigate('studio')" class="btn-accent px-5 py-2.5 rounded-full text-sm font-semibold">Tự thiết kế ốp ngay</button>
+            <div class="neo-card bg-[#FFF7D6] text-center py-16 px-6 rounded-3xl">
+              <p class="font-black text-lg text-[#141414]">Không tìm thấy mẫu ốp phù hợp với bộ lọc hiện tại</p>
+              <p class="text-sm text-neutral-600 font-medium mt-1">Thử nới lỏng bộ lọc hoặc tự thiết kế mẫu ốp riêng cho máy của bạn!</p>
+              <div class="flex justify-center gap-3 mt-5 flex-wrap">
+                <button type="button" onclick="clearAllCatalogFilters()" class="neo-pill px-5 py-2.5 rounded-full bg-[#FCFBF2] text-[#141414] text-sm font-black">Xem lại tất cả</button>
+                <button type="button" onclick="navigate('studio')" class="btn-accent px-5 py-2.5 rounded-full text-sm font-black">Tự thiết kế ốp ngay</button>
               </div>
             </div>
           ` : `
@@ -1841,7 +1874,7 @@
       const rating = Number(document.getElementById('rev-rating').value);
       const comment = document.getElementById('rev-text').value.trim();
       if (!comment) return;
-      const author = state.currentUser ? state.currentUser.name : 'Khách hàng CASE STUDIO';
+      const author = state.currentUser ? state.currentUser.name : `Khách hàng ${getBrandName()}`;
       DB.reviews.unshift({ id: 'r_' + Date.now(), productId, author, rating, date: '2026-11-25', comment });
       const prod = DB.products.find(p => p.id === productId);
       if (prod) {
@@ -2011,53 +2044,56 @@
       ];
 
       return `
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
-          <div class="mb-4 flex items-center justify-between gap-2 flex-wrap">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-[#FF4D2D]">Custom Case Studio</span>
-              <h1 class="text-xl sm:text-3xl font-black leading-tight">Tự Thiết Kế Ốp Lưng Cá Nhân Hóa</h1>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+          <div class="mb-5 flex items-center justify-between gap-3 flex-wrap">
+            <div class="space-y-1.5">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-[#FF9BD2] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] text-[11px] font-black uppercase tracking-wider">✦ Custom ${escapeHtml(getBrandName())}</span>
+              <h1 class="text-2xl sm:text-3xl font-black leading-tight text-[#141414]">Tự Thiết Kế Ốp Lưng Cá Nhân Hóa</h1>
             </div>
-            <div class="hidden sm:flex items-center gap-2 text-xs font-bold bg-[#F5F5F7] px-3.5 py-2 rounded-full">
+            <div class="hidden sm:flex items-center gap-2 text-xs font-black bg-[#FFE055] text-[#141414] px-4 py-2 rounded-full border-2 border-[#141414] shadow-[3px_3px_0_#141414]">
               <span>${escapeHtml(studio.model)}</span>
-              <span class="text-neutral-400">•</span>
-              <span class="text-[#FF4D2D]">${formatVND(unitPrice)}</span>
+              <span class="opacity-50">•</span>
+              <span>${formatVND(unitPrice)}</span>
             </div>
           </div>
 
-          <!-- TOP DEVICE & CASE SELECTOR (Above Preview) -->
-          <div id="studio-device-section" class="bg-white rounded-2xl border border-neutral-200 p-3.5 sm:p-4 mb-4 space-y-2.5">
+          <!-- TOP DEVICE & CASE SELECTOR (NEO-BRUTALIST PASTEL CARD) -->
+          <div id="studio-device-section" class="neo-card bg-[#FFF7D6] rounded-3xl p-4 sm:p-5 mb-5 space-y-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <h3 class="font-bold text-xs sm:text-sm flex items-center gap-1.5"><i data-lucide="smartphone" class="w-4 h-4 text-[#FF4D2D]"></i> Chọn thiết bị &amp; Loại ốp</h3>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="setStudioCategory('phone')" class="px-3 py-1 rounded-full text-xs font-bold border ${studio.deviceCategory === 'phone' ? 'bg-black text-white border-black' : 'bg-[#F5F5F7] border-transparent'}">Điện thoại</button>
-                <button type="button" onclick="setStudioCategory('ipad')" class="px-3 py-1 rounded-full text-xs font-bold border ${studio.deviceCategory === 'ipad' ? 'bg-black text-white border-black' : 'bg-[#F5F5F7] border-transparent'}">iPad</button>
+              <h3 class="font-black text-xs sm:text-sm text-[#141414] flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-[#8FD8FF] border-2 border-[#141414] flex items-center justify-center"><i data-lucide="smartphone" class="w-3.5 h-3.5 text-[#141414]"></i></span>
+                Chọn thiết bị &amp; Loại ốp
+              </h3>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="setStudioCategory('phone')" class="neo-pill px-3.5 py-1.5 rounded-full text-xs font-black ${studio.deviceCategory === 'phone' ? 'bg-[#141414] text-[#FFE055]' : 'bg-[#FCFBF2] text-[#141414]'}">Điện thoại</button>
+                <button type="button" onclick="setStudioCategory('ipad')" class="neo-pill px-3.5 py-1.5 rounded-full text-xs font-black ${studio.deviceCategory === 'ipad' ? 'bg-[#141414] text-[#FFE055]' : 'bg-[#FCFBF2] text-[#141414]'}">iPad</button>
               </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              <select onchange="studio.brand=this.value;studio.model='';renderApp()" class="w-full px-3 py-2 rounded-xl bg-[#F5F5F7] text-xs font-semibold">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <select onchange="studio.brand=this.value;studio.model='';renderApp()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-xs font-bold shadow-[2px_2px_0_#141414]">
                 ${brands.map(b => `<option value="${escapeHtml(b)}" ${studio.brand === b ? 'selected' : ''}>${escapeHtml(b)}</option>`).join('')}
               </select>
-              <select onchange="studio.model=this.value;renderApp()" class="w-full px-3 py-2 rounded-xl bg-[#F5F5F7] text-xs font-semibold">
+              <select onchange="studio.model=this.value;renderApp()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-xs font-bold shadow-[2px_2px_0_#141414]">
                 ${modelList.map(m => `<option value="${escapeHtml(m)}" ${studio.model === m ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
               </select>
-              <select onchange="studio.caseTypeId=this.value;renderApp()" class="col-span-2 sm:col-span-1 w-full px-3 py-2 rounded-xl bg-[#F5F5F7] text-xs font-semibold">
+              <select onchange="studio.caseTypeId=this.value;renderApp()" class="col-span-2 sm:col-span-1 w-full px-3.5 py-2.5 rounded-xl bg-[#FCFBF2] border-2 border-[#141414] text-[#141414] text-xs font-bold shadow-[2px_2px_0_#141414]">
                 ${STUDIO_CASE_TYPES.map(ct => `<option value="${ct.id}" ${studio.caseTypeId === ct.id ? 'selected' : ''}>${escapeHtml(ct.name)} (${formatVND(studio.deviceCategory === 'ipad' ? ct.priceIpad : ct.pricePhone)})</option>`).join('')}
               </select>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-            <!-- STICKY LIVE PREVIEW CANVAS (Always visible on mobile while adjusting sliders!) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+            <!-- STICKY LIVE PREVIEW CANVAS (NEO-BRUTALIST SKY FRAME) -->
             <div class="lg:col-span-6 sticky top-16 z-20">
-              <div id="studio-dropzone" class="studio-grid-bg rounded-2xl sm:rounded-3xl border border-neutral-200 shadow-sm p-3 sm:p-5 flex flex-col items-center justify-center">
-                <div class="w-full flex items-center justify-between gap-2 mb-2">
-                  <span class="bg-white/95 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-xs border border-neutral-200 truncate max-w-[65%]">
+              <div id="studio-dropzone" class="neo-box studio-grid-bg bg-[#8FD8FF]/30 rounded-[2rem] p-3.5 sm:p-5 flex flex-col items-center justify-center">
+                <div class="w-full flex items-center justify-between gap-2 mb-3">
+                  <span class="bg-[#FCFBF2] text-[#141414] px-3 py-1 rounded-full text-[11px] font-black border-2 border-[#141414] shadow-[2px_2px_0_#141414] truncate max-w-[65%]">
                     ${escapeHtml(studio.model)} • ${escapeHtml(getStudioCaseType().name)}
                   </span>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <button type="button" onclick="studioUndo()" title="Hoàn tác" class="p-1.5 rounded-lg bg-white border border-neutral-200 hover:bg-neutral-100"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i></button>
-                    <button type="button" onclick="studioRedo()" title="Làm lại" class="p-1.5 rounded-lg bg-white border border-neutral-200 hover:bg-neutral-100"><i data-lucide="redo-2" class="w-3.5 h-3.5"></i></button>
-                    <button type="button" onclick="studioResetAll()" title="Xóa hết" class="p-1.5 rounded-lg bg-white border border-red-200 text-red-600 hover:bg-red-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="studioUndo()" title="Hoàn tác" class="p-1.5 rounded-xl bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] hover:bg-[#FFE055] transition"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" onclick="studioRedo()" title="Làm lại" class="p-1.5 rounded-xl bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] hover:bg-[#FFE055] transition"><i data-lucide="redo-2" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" onclick="studioResetAll()" title="Xóa hết" class="p-1.5 rounded-xl bg-[#FF9BD2] text-[#141414] border-2 border-[#141414] shadow-[2px_2px_0_#141414] hover:bg-red-300 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                   </div>
                 </div>
 
@@ -2068,12 +2104,12 @@
               </div>
             </div>
 
-            <!-- ERGONOMIC TABBED TOOL DOCK -->
-            <div class="lg:col-span-6 space-y-3">
+            <!-- ERGONOMIC TABBED TOOL DOCK (NEO-BRUTALIST PASTEL) -->
+            <div class="lg:col-span-6 space-y-4">
               <!-- 3-Tab Design Switcher Bar -->
-              <div class="grid grid-cols-3 gap-1 bg-[#F5F5F7] p-1 rounded-2xl border border-neutral-200">
+              <div class="grid grid-cols-3 gap-1.5 bg-[#FFF7D6] p-1.5 rounded-2xl border-2 border-[#141414] shadow-[4px_4px_0_#141414]">
                 ${tabs.map(([k, lbl, ic]) => `
-                  <button type="button" onclick="setStudioTab('${k}')" class="py-2 px-1 rounded-xl text-[11px] font-bold flex flex-col items-center justify-center gap-1 transition ${studio.activeTab === k ? 'bg-black text-white shadow-xs' : 'text-neutral-600 hover:bg-white'}">
+                  <button type="button" onclick="setStudioTab('${k}')" class="py-2.5 px-1 rounded-xl text-[11px] font-black flex flex-col items-center justify-center gap-1 transition border-2 ${studio.activeTab === k ? 'bg-[#141414] text-[#FFE055] border-[#141414]' : 'bg-[#FCFBF2] text-[#141414] border-transparent hover:border-[#141414]'}">
                     <i data-lucide="${ic}" class="w-4 h-4"></i>
                     <span class="truncate max-w-full">${lbl}</span>
                   </button>
@@ -2081,85 +2117,94 @@
               </div>
 
               <!-- TAB 2: UPLOAD IMAGE -->
-              <div class="${studio.activeTab === 'upload' ? 'block' : 'hidden'} bg-white rounded-2xl border border-neutral-200 p-4 space-y-3">
-                <h3 class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="image-plus" class="w-4 h-4 text-[#FF4D2D]"></i> Tải ảnh lên mặt lưng ốp</h3>
-                <label class="block w-full py-3 px-4 rounded-xl bg-black text-white text-xs font-bold text-center cursor-pointer hover:bg-[#FF4D2D] transition">
+              <div class="${studio.activeTab === 'upload' ? 'block' : 'hidden'} neo-card bg-[#FCFBF2] rounded-3xl p-4 sm:p-5 space-y-3.5">
+                <h3 class="font-black text-sm text-[#141414] flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-[#FFE055] border-2 border-[#141414] flex items-center justify-center"><i data-lucide="image-plus" class="w-3.5 h-3.5 text-[#141414]"></i></span>
+                  Tải ảnh lên mặt lưng ốp
+                </h3>
+                <label class="neo-pill block w-full py-3.5 px-4 rounded-full bg-[#FFE055] hover:bg-[#FFD426] text-[#141414] text-xs font-black text-center cursor-pointer">
                   <input type="file" accept=".jpg,.jpeg,.png,.webp" multiple onchange="handleStudioFileInput(event)" class="hidden" />
                   + Tải ảnh từ thiết bị (JPG, PNG, WEBP)
                 </label>
                 ${gdriveEnabled ? `
-                <button type="button" onclick="handleGoogleDrivePicker()" class="w-full py-2.5 px-3 rounded-xl border border-neutral-300 hover:border-black text-xs font-bold flex items-center justify-center gap-2 transition">
-                  <i data-lucide="hard-drive" class="w-4 h-4 text-blue-600"></i> Chọn ảnh từ Google Drive
+                <button type="button" onclick="handleGoogleDrivePicker()" class="neo-pill w-full py-3 px-4 rounded-full bg-[#8FD8FF] text-[#141414] text-xs font-black flex items-center justify-center gap-2">
+                  <i data-lucide="hard-drive" class="w-4 h-4 text-[#141414]"></i> Chọn ảnh từ Google Drive
                 </button>` : ''}
-                <p class="text-[11px] text-neutral-500 leading-snug">Hỗ trợ tải nhiều ảnh cùng lúc và kéo thả trực tiếp vào khung ốp.${gdriveEnabled ? ' Google Drive sử dụng OAuth 2.0 (quyền <code>drive.file</code>) chỉ truy cập tệp bạn chọn.' : ''}</p>
+                <p class="text-[11px] text-neutral-600 font-medium leading-snug">Hỗ trợ tải nhiều ảnh cùng lúc và kéo thả trực tiếp vào khung ốp.${gdriveEnabled ? ' Google Drive sử dụng OAuth 2.0 (quyền <code>drive.file</code>) chỉ truy cập tệp bạn chọn.' : ''}</p>
               </div>
 
               <!-- TAB 3: COLORS, TEXT & STICKERS -->
-              <div class="${studio.activeTab === 'style' ? 'block' : 'hidden'} bg-white rounded-2xl border border-neutral-200 p-4 space-y-3.5">
-                <h3 class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="palette" class="w-4 h-4 text-[#FF4D2D]"></i> Màu nền, Viền, Chữ &amp; Sticker</h3>
+              <div class="${studio.activeTab === 'style' ? 'block' : 'hidden'} neo-card bg-[#FCFBF2] rounded-3xl p-4 sm:p-5 space-y-4">
+                <h3 class="font-black text-sm text-[#141414] flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-[#C8B6FF] border-2 border-[#141414] flex items-center justify-center"><i data-lucide="palette" class="w-3.5 h-3.5 text-[#141414]"></i></span>
+                  Màu nền, Viền, Chữ &amp; Sticker
+                </h3>
                 <div>
-                  <div class="text-[11px] font-semibold text-neutral-500 mb-1.5">Màu nền ốp</div>
+                  <div class="text-[11px] font-extrabold text-[#141414] mb-2">Màu nền ốp</div>
                   <div class="flex items-center gap-2 flex-wrap">
                     ${['#FFFFFF', '#0A0A0A', '#F3F4F6', '#FEE2E2', '#DBEAFE', '#FEF3C7', '#D1FAE5', '#FF4D2D'].map(c => `
-                      <button type="button" onclick="setStudioBg('${c}')" class="w-7 h-7 rounded-full border ${studio.bgColor === c ? 'ring-2 ring-black ring-offset-1' : 'border-neutral-300'}" style="background:${c}"></button>
+                      <button type="button" onclick="setStudioBg('${c}')" class="w-8 h-8 rounded-full border-2 border-[#141414] ${studio.bgColor === c ? 'ring-2 ring-[#141414] ring-offset-2 scale-105' : ''}" style="background:${c}"></button>
                     `).join('')}
-                    <input type="color" value="${studio.bgColor}" oninput="setStudioBg(this.value)" class="w-7 h-7 rounded cursor-pointer border-0 p-0" />
+                    <input type="color" value="${studio.bgColor}" oninput="setStudioBg(this.value)" class="w-8 h-8 rounded-full cursor-pointer border-2 border-[#141414] p-0 overflow-hidden" />
                   </div>
                 </div>
                 <div>
-                  <div class="text-[11px] font-semibold text-neutral-500 mb-1.5">Màu viền ốp</div>
+                  <div class="text-[11px] font-extrabold text-[#141414] mb-2">Màu viền ốp</div>
                   <div class="flex items-center gap-2 flex-wrap">
                     ${['#111111', '#374151', '#E5E7EB', '#FFFFFF', '#FF4D2D', '#2563EB', '#EC4899', '#10B981'].map(c => `
-                      <button type="button" onclick="setStudioRim('${c}')" class="w-7 h-7 rounded-full border ${activeRim.toUpperCase() === c.toUpperCase() ? 'ring-2 ring-black ring-offset-1' : 'border-neutral-300'}" style="background:${c}"></button>
+                      <button type="button" onclick="setStudioRim('${c}')" class="w-8 h-8 rounded-full border-2 border-[#141414] ${activeRim.toUpperCase() === c.toUpperCase() ? 'ring-2 ring-[#141414] ring-offset-2 scale-105' : ''}" style="background:${c}"></button>
                     `).join('')}
-                    <input type="color" value="${activeRim}" oninput="setStudioRim(this.value)" class="w-7 h-7 rounded cursor-pointer border-0 p-0" />
+                    <input type="color" value="${activeRim}" oninput="setStudioRim(this.value)" class="w-8 h-8 rounded-full cursor-pointer border-2 border-[#141414] p-0 overflow-hidden" />
                   </div>
                 </div>
-                <button type="button" onclick="addStudioTextLayer()" class="w-full py-2.5 rounded-xl bg-[#F5F5F7] hover:bg-neutral-200 text-xs font-bold flex items-center justify-center gap-1.5">
+                <button type="button" onclick="addStudioTextLayer()" class="neo-pill w-full py-3 rounded-full bg-[#C8B6FF] text-[#141414] text-xs font-black flex items-center justify-center gap-1.5">
                   <i data-lucide="type" class="w-4 h-4"></i> + Thêm chữ nghệ thuật
                 </button>
                 <div>
-                  <div class="text-[11px] font-semibold text-neutral-500 mb-1.5">Sticker &amp; Họa tiết</div>
-                  <div class="grid grid-cols-8 gap-1">
-                    ${STICKERS.map(st => `<button type="button" onclick="addStudioSticker('${st}')" class="text-lg hover:scale-125 transition p-1 rounded hover:bg-neutral-100">${st}</button>`).join('')}
+                  <div class="text-[11px] font-extrabold text-[#141414] mb-2">Sticker &amp; Họa tiết</div>
+                  <div class="grid grid-cols-8 gap-1 bg-[#FFF7D6] p-2 rounded-2xl border-2 border-[#141414]">
+                    ${STICKERS.map(st => `<button type="button" onclick="addStudioSticker('${st}')" class="text-lg hover:scale-125 transition p-1 rounded-lg hover:bg-[#FCFBF2]">${st}</button>`).join('')}
                   </div>
                 </div>
               </div>
 
               <!-- TAB 4: SELECTED LAYER INSPECTOR (Live sliders right below sticky canvas!) -->
-              <div class="${studio.activeTab === 'edit' ? 'block' : 'hidden'} bg-white rounded-2xl border border-neutral-200 p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                  <h3 class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#FF4D2D]"></i> Chỉnh sửa thành phần</h3>
-                  <div class="flex items-center gap-1">
-                    <button type="button" onclick="studioUndo()" class="px-2 py-1 rounded-lg border border-neutral-200 text-[11px] font-semibold hover:bg-neutral-100">Hoàn tác</button>
-                    <button type="button" onclick="studioRedo()" class="px-2 py-1 rounded-lg border border-neutral-200 text-[11px] font-semibold hover:bg-neutral-100">Làm lại</button>
-                    <button type="button" onclick="studioResetAll()" class="px-2 py-1 rounded-lg border border-red-200 text-red-600 text-[11px] font-semibold hover:bg-red-50">Xóa hết</button>
+              <div class="${studio.activeTab === 'edit' ? 'block' : 'hidden'} neo-card bg-[#FCFBF2] rounded-3xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 class="font-black text-sm text-[#141414] flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-[#B7F07A] border-2 border-[#141414] flex items-center justify-center"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#141414]"></i></span>
+                    Chỉnh sửa thành phần
+                  </h3>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="studioUndo()" class="px-2.5 py-1 rounded-full bg-[#FFF7D6] border-2 border-[#141414] text-[#141414] text-[11px] font-extrabold hover:bg-[#FFE055]">Hoàn tác</button>
+                    <button type="button" onclick="studioRedo()" class="px-2.5 py-1 rounded-full bg-[#FFF7D6] border-2 border-[#141414] text-[#141414] text-[11px] font-extrabold hover:bg-[#FFE055]">Làm lại</button>
+                    <button type="button" onclick="studioResetAll()" class="px-2.5 py-1 rounded-full bg-[#FF9BD2] border-2 border-[#141414] text-[#141414] text-[11px] font-extrabold hover:bg-red-300">Xóa hết</button>
                   </div>
                 </div>
                 <div id="studio-inspector" class="space-y-3 text-xs"></div>
               </div>
 
-              <!-- ORDER CARD (Always visible below the design tools) -->
-              <div class="bg-[#0A0A0A] text-white rounded-2xl p-5 space-y-4">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <div class="text-xs text-neutral-400">Ốp thiết kế riêng • ${escapeHtml(studio.model)}</div>
-                    <div class="text-xs text-neutral-300">${escapeHtml(getStudioCaseType().name)}</div>
-                  </div>
-                  <span class="text-2xl font-black text-white">${formatVND(unitPrice)}</span>
-                </div>
+              <!-- ORDER CARD (NEO-BRUTALIST POP PINK CARD) -->
+              <div class="neo-box bg-[#FF9BD2] text-[#141414] rounded-[2rem] p-5 space-y-4">
                 <div class="flex items-center justify-between gap-3">
-                  <label class="text-xs text-neutral-300">Số lượng</label>
-                  <input type="number" min="1" max="50" value="${studio.qty}" onchange="studio.qty=Math.max(1,Number(this.value)||1)" class="w-20 px-3 py-1.5 rounded-lg bg-neutral-800 border border-neutral-700 text-white text-center font-bold text-sm" />
+                  <div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">Ốp thiết kế riêng • ${escapeHtml(studio.model)}</div>
+                    <div class="text-sm font-black mt-0.5">${escapeHtml(getStudioCaseType().name)}</div>
+                  </div>
+                  <span class="px-3.5 py-1.5 rounded-full bg-[#FCFBF2] border-2 border-[#141414] shadow-[2px_2px_0_#141414] text-xl sm:text-2xl font-black text-[#141414]">${formatVND(unitPrice)}</span>
                 </div>
-                <button type="button" onclick="addCustomDesignToCart()" class="w-full btn-accent py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                <div class="flex items-center justify-between gap-3 bg-[#FCFBF2] px-4 py-2.5 rounded-2xl border-2 border-[#141414]">
+                  <label class="text-xs font-black text-[#141414]">Số lượng</label>
+                  <input type="number" min="1" max="50" value="${studio.qty}" onchange="studio.qty=Math.max(1,Number(this.value)||1)" class="w-20 px-3 py-1 rounded-xl bg-[#FFF7D6] border-2 border-[#141414] text-[#141414] text-center font-black text-sm" />
+                </div>
+                <button type="button" onclick="addCustomDesignToCart()" class="neo-pill w-full bg-[#FFE055] hover:bg-[#FFD426] text-[#141414] py-3.5 rounded-full font-black text-sm flex items-center justify-center gap-2">
                   <i data-lucide="shopping-bag" class="w-4 h-4"></i> Thêm thiết kế vào giỏ hàng
                 </button>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" onclick="saveCustomDesignToAccount()" class="py-2.5 px-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs font-semibold flex items-center justify-center gap-1">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="saveCustomDesignToAccount()" class="neo-pill py-2.5 px-3 rounded-full bg-[#FCFBF2] hover:bg-white text-[#141414] text-xs font-extrabold flex items-center justify-center gap-1.5">
                     <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> Lưu thiết kế
                   </button>
-                  <button type="button" onclick="downloadCustomDesignPNG()" class="py-2.5 px-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs font-semibold flex items-center justify-center gap-1">
+                  <button type="button" onclick="downloadCustomDesignPNG()" class="neo-pill py-2.5 px-3 rounded-full bg-[#FCFBF2] hover:bg-white text-[#141414] text-xs font-extrabold flex items-center justify-center gap-1.5">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i> Tải ảnh PNG
                   </button>
                 </div>
@@ -2259,7 +2304,7 @@
       const layer = {
         id: 'ly_' + Date.now(),
         type: 'text',
-        text: 'CASE STUDIO',
+        text: getBrandName(),
         font: 'Inter',
         color: '#0A0A0A',
         fontSize: 28,
@@ -2296,33 +2341,7 @@
     function handleGoogleDrivePicker() {
       const { googleClientId, googlePickerApiKey } = DB.integrations;
       if (!googleClientId || !googlePickerApiKey) {
-        const panel = document.getElementById('modal-panel');
-        panel.innerHTML = `
-          <div class="p-6 sm:p-8 space-y-4">
-            <button type="button" onclick="closeModal()" class="absolute top-4 right-4 p-2 rounded-full bg-neutral-100"><i data-lucide="x" class="w-5 h-5"></i></button>
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="hard-drive" class="w-6 h-6"></i></div>
-              <div>
-                <h3 class="font-black text-lg">Kết nối Google Drive Picker API (OAuth 2.0)</h3>
-                <p class="text-xs text-neutral-500">Quyền tối thiểu <code>drive.file</code> — chỉ đọc tệp ảnh khách hàng chủ động chọn</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
-              <strong>Chưa phát hiện Google OAuth Client ID / Picker API Key.</strong> Để đảm bảo bảo mật và không giả lập kết nối Google Drive, bạn vui lòng nhập thông tin xác thực từ Google Cloud Console trong phần Cấu hình Tích hợp.
-            </div>
-            <div class="text-xs text-neutral-600 space-y-1.5">
-              <p><strong>Hướng dẫn thiết lập nhanh:</strong></p>
-              <p>1. Truy cập Google Cloud Console → bật <strong>Google Picker API</strong> và <strong>Google Drive API</strong>.</p>
-              <p>2. Tạo <strong>OAuth 2.0 Client ID</strong> (Web Application) và <strong>API Key</strong>.</p>
-              <p>3. Nhấn nút bên dưới để lưu cấu hình và kích hoạt chọn ảnh trực tiếp từ Google Drive.</p>
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border text-xs font-semibold">Đóng</button>
-              <button type="button" onclick="openConfigModal()" class="btn-accent px-5 py-2 rounded-xl text-xs font-bold">Mở Cấu hình Google Drive</button>
-            </div>
-          </div>
-        `;
-        openModal();
+        showToast('Tính năng chọn ảnh từ Google Drive hiện chưa khả dụng. Vui lòng tải ảnh trực tiếp từ thiết bị của bạn!', 'info');
         return;
       }
 
@@ -2940,7 +2959,7 @@
                   </label>
                   <label class="flex items-center gap-3 p-3 rounded-xl border border-neutral-200 cursor-pointer hover:border-black">
                     <input type="radio" name="co-pay" value="BANK_TRANSFER" class="accent-black" />
-                    <div><strong class="block text-sm">Chuyển khoản ngân hàng (VietQR)</strong><span class="text-neutral-500">Vietcombank — STK: 1029384756 — CASE STUDIO VN</span></div>
+                    <div><strong class="block text-sm">Chuyển khoản ngân hàng (VietQR)</strong><span class="text-neutral-500">Vietcombank — STK: 1029384756 — ${escapeHtml(getBrandName())}</span></div>
                   </label>
                   <label class="flex items-center gap-3 p-3 rounded-xl border border-neutral-200 cursor-pointer hover:border-black">
                     <input type="radio" name="co-pay" value="VNPAY" class="accent-black" />
@@ -3205,7 +3224,7 @@
           <div class="max-w-md mx-auto px-4 py-14">
             <div class="bg-white rounded-3xl border border-neutral-200 p-7 shadow-lg space-y-5">
               <div class="text-center">
-                <h1 class="text-2xl font-black">Tài Khoản CASE STUDIO</h1>
+                <h1 class="text-2xl font-black">Tài Khoản ${escapeHtml(getBrandName())}</h1>
                 <p class="text-xs text-neutral-500 mt-1">Đăng nhập để quản lý đơn hàng, địa chỉ và các bản thiết kế ốp đã lưu.</p>
               </div>
               <form onsubmit="handleCustomerLogin(event)" class="space-y-3">
@@ -3358,8 +3377,7 @@
 
     function handleGoogleAuthInfo() {
       if (!DB.integrations.supabaseUrl) {
-        showToast('Đăng nhập Google yêu cầu cấu hình Supabase Auth OAuth. Mở mục Cấu hình API để thiết lập.', 'info');
-        openConfigModal();
+        showToast('Đăng nhập bằng Google hiện chưa khả dụng. Vui lòng đăng nhập bằng Email và mật khẩu.', 'info');
       } else {
         showToast('Đã phát hiện Supabase URL — sẵn sàng chuyển hướng OAuth trên domain triển khai.', 'success');
       }
@@ -3462,7 +3480,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-neutral-200">
             <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-[#FF4D2D]">CASE STUDIO ADMIN PANEL (/admin)</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#FF4D2D]">${escapeHtml(getBrandName().toUpperCase())} ADMIN PANEL (/admin)</span>
               <h1 class="text-2xl font-black">Hệ Thống Quản Trị Kinh Doanh</h1>
             </div>
             <div class="flex items-center gap-2">
@@ -3652,7 +3670,7 @@
         rating: 5.0, reviewCount: 0,
         bestseller: document.getElementById('ap-best').checked,
         featured: true, isNew: true,
-        description: 'Sản phẩm mới được quản trị viên thêm trực tiếp từ hệ thống Admin CASE STUDIO.'
+        description: `Sản phẩm mới được quản trị viên thêm trực tiếp từ hệ thống Admin ${getBrandName()}.`
       };
       DB.products.unshift(newP);
       saveDB(DB);
@@ -4799,7 +4817,8 @@
           }
         } else {
           // Google Gemini API using official x-goog-api-key header (supports both AQ. Auth keys & AIza keys)
-          const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+          const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-2.5-flash-lite'];
+          const chatErrs = [];
           for (const m of models) {
             try {
               const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
@@ -4816,14 +4835,15 @@
                 lastErr = '';
                 break;
               } else {
-                lastErr = `${m} (${res.status}): ${data?.error?.message || 'Lỗi không xác định'}`;
+                chatErrs.push(`${m} (${res.status}): ${data?.error?.message || 'Lỗi không xác định'}`);
                 if (res.status === 401 || res.status === 403) break;
               }
             } catch (err) {
-              lastErr = 'Không kết nối được tới máy chủ Google AI Studio (lỗi mạng hoặc trình duyệt chặn).';
+              chatErrs.push('Không kết nối được tới máy chủ Google AI Studio (lỗi mạng hoặc trình duyệt chặn).');
               break;
             }
           }
+          if (!reply && chatErrs.length) lastErr = chatErrs.join(' | ');
         }
         state.chatHistory.pop();
         if (!reply && lastErr) {
@@ -4879,7 +4899,7 @@
 
       // Shipping & Warranty Policies
       if (q.includes('ship') || q.includes('vận chuyển') || q.includes('giao hàng')) {
-        return { resolved: true, reply: `📦 Chính sách vận chuyển CASE STUDIO:\n${DB.chatbot.shippingPolicy}` };
+        return { resolved: true, reply: `📦 Chính sách vận chuyển ${getBrandName()}:\n${DB.chatbot.shippingPolicy}` };
       }
       if (q.includes('bảo hành') || q.includes('đổi trả')) {
         return { resolved: true, reply: `🛡️ Chính sách bảo hành & đổi trả:\n${DB.chatbot.warrantyPolicy}` };
@@ -4889,7 +4909,7 @@
       if (q.includes('thiết kế') || q.includes('drive') || q.includes('tải ảnh') || q.includes('3d')) {
         return {
           resolved: true,
-          reply: `🎨 Hướng dẫn tự thiết kế tại Custom Case Studio:\n1. Vào mục "Tự thiết kế ốp lưng" và chọn dòng máy + loại ốp.\n2. Nhấn "Tải ảnh từ thiết bị", kéo thả ảnh hoặc bấm "Chọn ảnh từ Google Drive" (OAuth 2.0 chỉ truy cập tệp bạn chọn).\n3. Phóng to, xoay, chỉnh độ sáng, thêm chữ/sticker và chuyển sang chế độ "3D 360°" để xem trước trước khi đặt hàng.`
+          reply: `🎨 Hướng dẫn tự thiết kế tại Custom ${getBrandName()}:\n1. Vào mục "Tự thiết kế ốp lưng" và chọn dòng máy + loại ốp.\n2. Nhấn "Tải ảnh từ thiết bị", kéo thả ảnh hoặc bấm "Chọn ảnh từ Google Drive" (OAuth 2.0 chỉ truy cập tệp bạn chọn).\n3. Phóng to, xoay, chỉnh độ sáng, thêm chữ/sticker và chuyển sang chế độ "3D 360°" để xem trước trước khi đặt hàng.`
         };
       }
 
@@ -4920,13 +4940,13 @@
           resolved: true,
           reply: `Dựa trên kho hàng thực tế hiện tại, mình gợi ý các mẫu phù hợp:\n` +
             matchedProducts.map(p => `• ${p.name} — ${formatVND(p.price)} (${p.material}, ${p.shockproof}, còn ${p.stock} SP)`).join('\n') +
-            `\nBạn muốn xem chi tiết hay tùy biến riêng tại Custom Case Studio?`
+            `\nBạn muốn xem chi tiết hay tùy biến riêng tại Custom ${getBrandName()}?`
         };
       }
 
       return {
         resolved: false,
-        reply: `Cảm ơn bạn đã nhắn cho CASE STUDIO! Hiện câu hỏi này nằm ngoài dữ liệu tự động của mình. Bạn có thể liên hệ nhân viên tư vấn qua Hotline 1900 8868 hoặc cskh@casestudio.vn để được hỗ trợ chính xác nhất nhé.`
+        reply: `Cảm ơn bạn đã nhắn cho ${getBrandName()}! Hiện câu hỏi này nằm ngoài dữ liệu tự động của mình. Bạn có thể liên hệ nhân viên tư vấn qua Hotline 1900 8868 hoặc cskh@casestudio.vn để được hỗ trợ chính xác nhất nhé.`
       };
     }
 
@@ -4957,6 +4977,9 @@
     }
 
     function openConfigModal() {
+      if (!state.currentUser || state.currentUser.role !== 'admin' || state.route !== 'admin') {
+        return;
+      }
       const cfg = DB.integrations;
       const panel = document.getElementById('modal-panel');
       panel.innerHTML = `
@@ -5045,8 +5068,8 @@
       }
 
       if (statusEl) statusEl.innerHTML = '<span class="text-neutral-600">Đang kiểm tra kết nối tới Google AI Studio (header x-goog-api-key)...</span>';
-      let lastDetail = '';
-      for (const m of ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash']) {
+      const details = [];
+      for (const m of ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-2.5-flash-lite']) {
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
             method: 'POST',
@@ -5058,15 +5081,15 @@
             if (statusEl) statusEl.innerHTML = `<span class="text-emerald-600 font-bold">✓ Kết nối thành công (${m})! Hãy bấm "Lưu cấu hình".</span>`;
             return;
           } else {
-            lastDetail = `${m} (${res.status}): ${data?.error?.message || 'Lỗi không xác định'}`;
+            details.push(`${m} (${res.status}): ${data?.error?.message || 'Lỗi không xác định'}`);
             if (res.status === 401 || res.status === 403) break;
           }
         } catch (err) {
-          lastDetail = 'Lỗi mạng hoặc trình duyệt chặn kết nối.';
+          details.push('Lỗi mạng hoặc trình duyệt chặn kết nối.');
           break;
         }
       }
-      if (statusEl) statusEl.innerHTML = `<span class="text-red-600 font-bold">✕ ${escapeHtml(lastDetail)}</span>`;
+      if (statusEl) statusEl.innerHTML = `<span class="text-red-600 font-bold">✕ ${escapeHtml(details.join(' | '))}</span>`;
     }
 
     function saveIntegrationsConfig(e) {
