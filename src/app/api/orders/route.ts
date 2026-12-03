@@ -14,6 +14,7 @@ function getSupabase() {
 export async function POST(req: NextRequest) {
   try {
     const supabase = getSupabase();
+    const supabase = getSupabase();
     const body = await req.json();
     const { customerName, customerPhone, customerEmail, shippingAddress, note, paymentMethod, items, couponCode, userId } = body;
 

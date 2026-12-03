@@ -13,6 +13,7 @@ function getSupabase() {
 export async function POST(req: NextRequest) {
   try {
     const supabase = getSupabase();
+    const supabase = getSupabase();
     const { message, sessionId } = await req.json();
     if (!message || typeof message !== 'string') {
       return NextResponse.json({ error: 'Thiếu nội dung tin nhắn' }, { status: 400 });
