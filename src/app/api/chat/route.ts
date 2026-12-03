@@ -33,7 +33,7 @@ CHÍNH SÁCH & FAQ CỬA HÀNG:
 ${JSON.stringify(faqs || [])}`;
 
     const aiRes = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY || '' },

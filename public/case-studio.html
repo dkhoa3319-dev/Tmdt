@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CASE STUDIO — Ốp Lưng Điện Thoại, iPad &amp; Tự Thiết Kế 2D/3D</title>
+  <title>Cái tiệm lộn xộn — Ốp Lưng Điện Thoại, iPad &amp; Tự Thiết Kế 2D/3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -159,16 +159,16 @@
         <span id="store-brand-name" class="font-extrabold tracking-tight text-lg">CASE STUDIO</span>
       </button>
 
-      <!-- Desktop Nav Links (All 8 Required Items) -->
-      <nav class="hidden lg:flex items-center gap-0.5 text-xs xl:text-sm font-medium whitespace-nowrap">
-        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-btn px-3 py-2 rounded-full hover:bg-neutral-100 transition">Trang chủ</button>
-        <button type="button" data-nav="phone" onclick="navigate('phone')" class="nav-btn px-3 py-2 rounded-full hover:bg-neutral-100 transition">Ốp lưng điện thoại</button>
-        <button type="button" data-nav="ipad" onclick="navigate('ipad')" class="nav-btn px-3 py-2 rounded-full hover:bg-neutral-100 transition">Ốp lưng iPad</button>
-        <button type="button" data-nav="collections" onclick="navigate('collections')" class="nav-btn px-3 py-2 rounded-full hover:bg-neutral-100 transition">Bộ sưu tập</button>
-        <button type="button" data-nav="studio" onclick="navigate('studio')" class="nav-btn px-3.5 py-1.5 rounded-full bg-black text-white hover:bg-[#FF4D2D] transition flex items-center gap-1.5 ml-1">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tự thiết kế ốp lưng
+      <!-- Desktop Nav Links (Visible on md+ desktop/laptop viewports) -->
+      <nav class="hidden md:flex items-center gap-0.5 text-[11px] lg:text-xs xl:text-sm font-medium whitespace-nowrap">
+        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-btn px-2 lg:px-3 py-2 rounded-full hover:bg-neutral-100 transition">Trang chủ</button>
+        <button type="button" data-nav="phone" onclick="navigate('phone')" class="nav-btn px-2 lg:px-3 py-2 rounded-full hover:bg-neutral-100 transition">Ốp điện thoại</button>
+        <button type="button" data-nav="ipad" onclick="navigate('ipad')" class="nav-btn px-2 lg:px-3 py-2 rounded-full hover:bg-neutral-100 transition">Ốp iPad</button>
+        <button type="button" data-nav="collections" onclick="navigate('collections')" class="nav-btn px-2 lg:px-3 py-2 rounded-full hover:bg-neutral-100 transition">Bộ sưu tập</button>
+        <button type="button" data-nav="studio" onclick="navigate('studio')" class="nav-btn px-2.5 lg:px-3.5 py-1.5 rounded-full bg-black text-white hover:bg-[#FF4D2D] transition flex items-center gap-1 ml-1">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tự thiết kế
         </button>
-        <button type="button" data-nav="tracking" onclick="navigate('tracking')" class="nav-btn px-3 py-2 rounded-full hover:bg-neutral-100 transition">Theo dõi đơn hàng</button>
+        <button type="button" data-nav="tracking" onclick="navigate('tracking')" class="nav-btn px-2 lg:px-3 py-2 rounded-full hover:bg-neutral-100 transition">Đơn hàng</button>
       </nav>
 
       <!-- Right Utility Actions -->
@@ -185,14 +185,14 @@
           <i data-lucide="shopping-bag" class="w-4 h-4"></i>
           <span id="nav-cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#141414] text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
         </button>
-        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-full hover:bg-neutral-100" aria-label="Menu">
+        <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-full hover:bg-neutral-100" aria-label="Menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-neutral-200 bg-white px-4 py-3 space-y-1 text-sm font-medium">
+    <div id="mobile-menu" class="hidden md:hidden border-t border-neutral-200 bg-white px-4 py-3 space-y-1 text-sm font-medium">
       <button type="button" onclick="navigate('home');toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-neutral-100">Trang chủ</button>
       <button type="button" onclick="navigate('phone');toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-neutral-100">Ốp lưng điện thoại</button>
       <button type="button" onclick="navigate('ipad');toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-neutral-100">Ốp lưng iPad</button>
@@ -207,10 +207,10 @@
   <!-- MAIN DYNAMIC VIEW CONTAINER -->
   <main id="app-root" class="min-h-[75vh]"></main>
 
-  <!-- FOOTER (NEO-BRUTALIST POP PASTEL THEME) -->
-  <footer id="store-footer" class="mt-20 px-4 sm:px-6 pb-8 transition-colors">
-    <div id="store-footer-card" class="max-w-7xl mx-auto neo-box rounded-[2rem] bg-[#FFF7D6] text-[#141414] overflow-hidden transition-colors">
-      <div class="px-6 sm:px-10 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
+  <!-- FOOTER (NEO-BRUTALIST POP PASTEL THEME — FULL-BLEED EDGE-TO-EDGE) -->
+  <footer id="store-footer" class="w-full mt-20 transition-colors">
+    <div id="store-footer-card" class="w-full border-t-[2.5px] border-[#141414] bg-[#FFF7D6] text-[#141414] overflow-hidden transition-colors">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div class="space-y-4">
           <div class="flex items-center gap-2.5">
             <span id="footer-logo-box" class="w-9 h-9 rounded-xl bg-[#141414] text-white border-2 border-[#141414] shadow-[2px_2px_0_#141414] flex items-center justify-center font-black text-sm overflow-hidden shrink-0">CS</span>
@@ -1169,43 +1169,43 @@
           <div class="neo-box rounded-[28px] overflow-hidden relative transition-colors px-5 py-8 sm:p-10 lg:p-14" style="background-color:${escapeHtml(th.heroBg)};color:${escapeHtml(th.heroTextColor)};">
             <!-- Decorative 4-point star -->
             <div class="pointer-events-none hidden sm:block absolute top-6 right-8 text-3xl font-black text-[#141414]">✦</div>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div class="lg:col-span-6 space-y-5 z-10">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] text-xs font-extrabold tracking-wide shadow-[2px_2px_0_#141414]">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-10 items-center">
+              <div class="md:col-span-6 space-y-4 lg:space-y-5 z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] text-[11px] lg:text-xs font-extrabold tracking-wide shadow-[2px_2px_0_#141414]">
                   <span>✦</span> ${escapeHtml(th.heroBadge)}
                 </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06]">
-                  ${escapeHtml(th.heroTitleLine1)}<br/>
-                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded-xl border-2 border-[#141414] bg-[#FCFBF2] text-[#141414] shadow-[4px_4px_0_#141414]">${escapeHtml(th.heroTitleLine2)}</span>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.18]">
+                  <span class="block">${escapeHtml(th.heroTitleLine1)}</span>
+                  <span class="inline-block mt-2.5 px-3.5 py-1.5 rounded-2xl border-2 border-[#141414] bg-[#FCFBF2] text-[#141414] shadow-[4px_4px_0_#141414] leading-[1.1]">${escapeHtml(th.heroTitleLine2)}</span>
                 </h1>
-                <p class="text-sm sm:text-base max-w-xl leading-relaxed font-medium opacity-90">
+                <p class="text-sm lg:text-base max-w-lg leading-relaxed font-medium opacity-90">
                   ${escapeHtml(th.heroSubtitle)}
                 </p>
                 <div class="flex flex-wrap gap-3 pt-1">
-                  <button type="button" onclick="navigate('studio')" class="btn-accent px-6 py-3.5 rounded-full font-extrabold text-sm flex items-center gap-2">
+                  <button type="button" onclick="navigate('studio')" class="btn-accent px-5 lg:px-6 py-3 rounded-full font-extrabold text-xs lg:text-sm flex items-center gap-2">
                     <i data-lucide="sparkles" class="w-4 h-4"></i> ${escapeHtml(th.heroCtaPrimary)} ↗
                   </button>
-                  <button type="button" onclick="navigate('phone')" class="neo-pill px-6 py-3.5 rounded-full font-extrabold text-sm bg-[#FCFBF2] text-[#141414] flex items-center gap-2">
+                  <button type="button" onclick="navigate('phone')" class="neo-pill px-5 lg:px-6 py-3 rounded-full font-extrabold text-xs lg:text-sm bg-[#FCFBF2] text-[#141414] flex items-center gap-2">
                     ${escapeHtml(th.heroCtaSecondary)} <i data-lucide="arrow-right" class="w-4 h-4"></i>
                   </button>
                 </div>
-                <div class="grid grid-cols-3 gap-2.5 pt-3 max-w-md text-xs">
-                  <div class="bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] rounded-2xl p-2.5 shadow-[3px_3px_0_#141414]"><div class="text-lg font-black">3.5m</div><div class="text-[11px] font-semibold opacity-80">Chống sốc</div></div>
-                  <div class="bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] rounded-2xl p-2.5 shadow-[3px_3px_0_#141414]"><div class="text-lg font-black">24h</div><div class="text-[11px] font-semibold opacity-80">In UV sắc nét</div></div>
-                  <div class="bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] rounded-2xl p-2.5 shadow-[3px_3px_0_#141414]"><div class="text-lg font-black">30 ngày</div><div class="text-[11px] font-semibold opacity-80">Đổi mới 1-1</div></div>
+                <div class="grid grid-cols-3 gap-2.5 pt-2 max-w-md text-xs">
+                  <div class="bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] rounded-2xl p-2.5 lg:p-3 shadow-[3px_3px_0_#141414]"><div class="text-base lg:text-lg font-black">3.5m</div><div class="text-[11px] font-semibold opacity-80">Chống sốc</div></div>
+                  <div class="bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] rounded-2xl p-2.5 lg:p-3 shadow-[3px_3px_0_#141414]"><div class="text-base lg:text-lg font-black">24h</div><div class="text-[11px] font-semibold opacity-80">In UV sắc nét</div></div>
+                  <div class="bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] rounded-2xl p-2.5 lg:p-3 shadow-[3px_3px_0_#141414]"><div class="text-base lg:text-lg font-black">30 ngày</div><div class="text-[11px] font-semibold opacity-80">Đổi mới 1-1</div></div>
                 </div>
               </div>
 
-              <div class="lg:col-span-6 relative">
-                <!-- Cute floating pop stickers around hero visual like the video -->
-                <div class="hidden sm:flex items-center justify-center w-20 h-20 rounded-full bg-[#8FD8FF] text-[#141414] border-2 border-[#141414] shadow-[3px_3px_0_#141414] text-xs font-black text-center leading-tight absolute -top-4 -right-3 z-20 rotate-6">cute<br/>cases!</div>
+              <div class="md:col-span-6 relative">
+                <!-- Cute floating pop stickers around hero visual -->
+                <div class="hidden sm:flex items-center justify-center w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-[#8FD8FF] text-[#141414] border-2 border-[#141414] shadow-[3px_3px_0_#141414] text-[11px] lg:text-xs font-black text-center leading-tight absolute -top-4 -right-3 z-20 rotate-6">cute<br/>cases!</div>
                 <div class="rounded-[24px] overflow-hidden border-[2.5px] border-[#141414] shadow-[6px_6px_0_#141414] bg-[#FFE055] relative">
                   ${(() => {
                     const vSrc = getActiveHeroVideoSrc();
                     if (vSrc) {
-                      return `<video src="${escapeHtml(vSrc)}" autoplay loop muted playsinline controls class="w-full aspect-video object-cover block"></video>`;
+                      return `<video src="${escapeHtml(vSrc)}" autoplay loop muted playsinline controls class="w-full aspect-[4/3] object-cover block"></video>`;
                     }
-                    return `<img src="${IMG.hero}" alt="${escapeHtml(getBrandName())} Collection" class="w-full h-auto object-cover" />`;
+                    return `<img src="${IMG.hero}" alt="${escapeHtml(getBrandName())} Collection" class="w-full aspect-[4/3] object-cover block" />`;
                   })()}
                 </div>
                 <div class="inline-block px-4 py-1.5 rounded-full bg-[#C8B6FF] text-[#141414] border-2 border-[#141414] shadow-[3px_3px_0_#141414] text-xs font-extrabold -rotate-2 -mt-4 ml-4 relative z-20">
@@ -1445,22 +1445,6 @@
                   <span class="ml-auto text-xs font-bold text-amber-400">★ ${cur.rating}</span>
                 </div>
               </div>
-
-              <p class="text-xs sm:text-sm leading-relaxed ${textSub}">${escapeHtml(cur.description)}</p>
-
-              <div class="pt-3 border-t ${borderCol} space-y-2.5 text-xs">
-                <div class="flex justify-between gap-2"><span class="${textSub}">Thương hiệu</span><strong class="text-right">${escapeHtml(brandLabel)}</strong></div>
-                <div class="flex justify-between gap-2"><span class="${textSub}">Chất liệu</span><strong class="text-right">${escapeHtml(cur.material)}</strong></div>
-                <div class="flex justify-between gap-2"><span class="${textSub}">Chống sốc</span><strong class="text-right">${escapeHtml(cur.shockproof)}</strong></div>
-                <div class="flex justify-between gap-2"><span class="${textSub}">Màu sắc</span><strong class="text-right">${escapeHtml(cur.color)}</strong></div>
-              </div>
-
-              <div class="pt-2">
-                <div class="text-[11px] font-bold uppercase tracking-wider ${textSub} mb-2">Phiên bản tương thích</div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${(cur.compatibleModels || []).slice(0, 5).map(m => `<span class="px-2.5 py-1 rounded-lg border ${borderCol} text-[11px] font-semibold">${escapeHtml(m)}</span>`).join('')}
-                </div>
-              </div>
             </div>
 
             <div class="space-y-2.5 pt-6 mt-6 border-t ${borderCol}">
@@ -1542,19 +1526,6 @@
                 <span class="text-xl font-black">${formatVND(cur.price)}</span>
                 ${cur.originalPrice > cur.price ? `<span class="text-xs opacity-50 line-through">${formatVND(cur.originalPrice)}</span>` : ''}
                 <span class="ml-auto text-xs font-bold text-amber-400">★ ${cur.rating}</span>
-              </div>
-            </div>
-            <p class="text-xs sm:text-sm leading-relaxed ${textSub}">${escapeHtml(cur.description)}</p>
-            <div class="pt-3 border-t ${borderCol} space-y-2.5 text-xs">
-              <div class="flex justify-between gap-2"><span class="${textSub}">Thương hiệu</span><strong class="text-right">${escapeHtml(brandLabel)}</strong></div>
-              <div class="flex justify-between gap-2"><span class="${textSub}">Chất liệu</span><strong class="text-right">${escapeHtml(cur.material)}</strong></div>
-              <div class="flex justify-between gap-2"><span class="${textSub}">Chống sốc</span><strong class="text-right">${escapeHtml(cur.shockproof)}</strong></div>
-              <div class="flex justify-between gap-2"><span class="${textSub}">Màu sắc</span><strong class="text-right">${escapeHtml(cur.color)}</strong></div>
-            </div>
-            <div class="pt-2">
-              <div class="text-[11px] font-bold uppercase tracking-wider ${textSub} mb-2">Phiên bản tương thích</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${(cur.compatibleModels || []).slice(0, 5).map(m => `<span class="px-2.5 py-1 rounded-lg border ${borderCol} text-[11px] font-semibold">${escapeHtml(m)}</span>`).join('')}
               </div>
             </div>
           </div>
@@ -4008,8 +3979,16 @@
     // 7.7 ADMIN CHATBOT & LIVE ADMIN CHAT MANAGEMENT
     function renderAdminChatbot() {
       const unresolved = DB.chatbot.logs.filter(l => !l.resolved);
-      const threads = DB.adminChats || [];
-      const activeThread = threads.find(t => t.id === state.activeAdminChatId) || threads[0];
+      const allThreads = (DB.adminChats || []).slice().sort((a, b) => (b.lastUpdated || 0) - (a.lastUpdated || 0));
+      const messagedThreads = allThreads.filter(th => (th.messages || []).some(m => m.sender === 'customer'));
+      const chatFilter = state.adminChatFilter || 'messaged';
+      const chatSearch = (state.adminChatSearch || '').trim().toLowerCase();
+      const baseList = chatFilter === 'all' ? allThreads : messagedThreads;
+      const visibleThreads = chatSearch
+        ? baseList.filter(th => (th.customerName || '').toLowerCase().includes(chatSearch) || (th.messages || []).some(m => (m.text || '').toLowerCase().includes(chatSearch)))
+        : baseList;
+
+      const activeThread = visibleThreads.find(t => t.id === state.activeAdminChatId) || visibleThreads[0] || null;
       if (activeThread) {
         state.activeAdminChatId = activeThread.id;
         if (activeThread.unreadByAdmin > 0) {
@@ -4017,34 +3996,73 @@
           saveDB(DB);
         }
       }
+      const totalUnread = messagedThreads.reduce((s, t) => s + (t.unreadByAdmin || 0), 0);
       return `
         <div class="space-y-6">
           <!-- Direct Customer-to-Admin Chat Inbox -->
           <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
-            <div class="px-5 py-3.5 bg-[#0A0A0A] text-white flex items-center justify-between">
+            <div class="px-5 py-3.5 bg-[#0A0A0A] text-white flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-2">
-                <i data-lucide="headset" class="w-4 h-4 text-[#FF4D2D]"></i>
+                <i data-lucide="headset" class="w-4 h-4 text-[#FFE055]"></i>
                 <h3 class="font-bold text-sm">Hộp thư Chat trực tiếp với khách hàng</h3>
+                <span class="px-2 py-0.5 rounded-full bg-[#FFE055] text-[#141414] text-[10px] font-black">${messagedThreads.length} khách đã nhắn</span>
+                ${totalUnread > 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#FF4D2D] text-white text-[10px] font-black">${totalUnread} chưa đọc</span>` : ''}
               </div>
               <span class="text-[11px] text-neutral-400">Đồng bộ tức thì với mục "Chat với Admin" trên trang khách</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-12 min-h-[320px]">
-              <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-neutral-200 divide-y divide-neutral-100 max-h-[360px] overflow-y-auto">
-                ${threads.map(th => {
-                  const last = th.messages[th.messages.length - 1];
-                  const isSel = activeThread && th.id === activeThread.id;
-                  return `
-                    <button type="button" onclick="state.activeAdminChatId='${th.id}';renderApp()" class="w-full text-left p-3.5 transition ${isSel ? 'bg-[#F5F5F7]' : 'hover:bg-neutral-50'}">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="font-bold text-xs text-black truncate">${escapeHtml(th.customerName)}</span>
-                        ${th.unreadByAdmin > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#FF4D2D] text-white text-[10px] font-bold">${th.unreadByAdmin} mới</span>` : `<span class="text-[10px] text-neutral-400">${last ? escapeHtml(last.time) : ''}</span>`}
-                      </div>
-                      <p class="text-[11px] text-neutral-500 truncate mt-1">${last ? escapeHtml(last.text) : 'Chưa có tin nhắn'}</p>
-                    </button>
-                  `;
-                }).join('')}
+            <div class="grid grid-cols-1 md:grid-cols-12 min-h-[360px]">
+              <!-- Customer List Column -->
+              <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-neutral-200 flex flex-col bg-[#FAFAFA]">
+                <div class="p-3 border-b border-neutral-200 space-y-2 bg-white">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="text-[11px] font-black uppercase tracking-wider text-neutral-700">Danh sách khách nhắn tin</span>
+                    <div class="flex items-center gap-1">
+                      <button type="button" onclick="state.adminChatFilter='messaged';renderApp()" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition ${chatFilter === 'messaged' ? 'bg-black text-white' : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'}">Đã nhắn (${messagedThreads.length})</button>
+                      <button type="button" onclick="state.adminChatFilter='all';renderApp()" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition ${chatFilter === 'all' ? 'bg-black text-white' : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'}">Tất cả (${allThreads.length})</button>
+                    </div>
+                  </div>
+                  <input type="text" value="${escapeHtml(state.adminChatSearch || '')}" oninput="state.adminChatSearch=this.value;renderApp()" placeholder="Tìm tên khách hoặc nội dung..." class="w-full px-3 py-1.5 rounded-xl bg-[#F5F5F7] border border-neutral-200 text-xs focus:outline-none focus:ring-2 focus:ring-black" />
+                </div>
+                <div class="divide-y divide-neutral-100 max-h-[300px] md:max-h-[360px] overflow-y-auto">
+                  ${visibleThreads.length === 0 ? `
+                    <div class="p-5 text-center text-xs text-neutral-500 space-y-1">
+                      <div class="font-bold text-neutral-700">Chưa có khách hàng nào nhắn tin</div>
+                      <div>Khi khách gửi tin ở mục "Chat với Admin", tên khách sẽ hiện tại đây.</div>
+                    </div>
+                  ` : visibleThreads.map(th => {
+                    const last = th.messages[th.messages.length - 1];
+                    const custMsgCount = (th.messages || []).filter(m => m.sender === 'customer').length;
+                    const isSel = activeThread && th.id === activeThread.id;
+                    const initial = (th.customerName || 'K').trim().charAt(0).toUpperCase();
+                    return `
+                      <button type="button" onclick="state.activeAdminChatId='${th.id}';renderApp()" class="w-full text-left p-3 transition flex items-start gap-2.5 ${isSel ? 'bg-[#FFF7D6] border-l-4 border-[#141414]' : 'bg-white hover:bg-neutral-50'}">
+                        <span class="w-8 h-8 rounded-full bg-[#141414] text-[#FFE055] text-xs font-black flex items-center justify-center shrink-0 mt-0.5">${escapeHtml(initial)}</span>
+                        <div class="min-w-0 flex-1">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold text-xs text-black truncate">${escapeHtml(th.customerName)}</span>
+                            ${th.unreadByAdmin > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#FF4D2D] text-white text-[10px] font-bold shrink-0">${th.unreadByAdmin} mới</span>` : `<span class="text-[10px] text-neutral-400 shrink-0">${last ? escapeHtml(last.time) : ''}</span>`}
+                          </div>
+                          <div class="flex items-center justify-between gap-2 mt-0.5">
+                            <p class="text-[11px] text-neutral-600 truncate">${last ? (last.sender === 'admin' ? 'Admin: ' : '') + escapeHtml(last.text) : 'Chưa có tin nhắn'}</p>
+                            <span class="text-[10px] font-bold text-neutral-500 shrink-0">${custMsgCount} tin</span>
+                          </div>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
               </div>
+              <!-- Active Conversation Column -->
               <div class="md:col-span-8 flex flex-col">
+                ${activeThread ? `
+                  <div class="px-4 py-2.5 border-b border-neutral-200 bg-[#FCFBF2] flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                      <span class="font-black text-xs text-[#141414] truncate">${escapeHtml(activeThread.customerName)}</span>
+                    </div>
+                    <span class="text-[11px] font-semibold text-neutral-500 shrink-0">${(activeThread.messages || []).filter(m => m.sender === 'customer').length} tin nhắn từ khách</span>
+                  </div>
+                ` : ''}
                 <div class="flex-1 p-4 space-y-2.5 max-h-[280px] overflow-y-auto bg-white">
                   ${activeThread ? activeThread.messages.map(m => `
                     <div class="flex ${m.sender === 'admin' ? 'justify-end' : 'justify-start'}">
@@ -4053,11 +4071,11 @@
                         <div class="text-[10px] opacity-60 mt-1 text-right">${m.sender === 'admin' ? 'Admin' : escapeHtml(activeThread.customerName)} • ${escapeHtml(m.time)}</div>
                       </div>
                     </div>
-                  `).join('') : '<p class="text-xs text-neutral-400">Chưa có hội thoại nào.</p>'}
+                  `).join('') : '<p class="text-xs text-neutral-400 text-center py-10">Chọn một khách hàng ở danh sách để xem và trả lời tin nhắn.</p>'}
                 </div>
                 <form onsubmit="adminReplyCustomerChat(event)" class="p-3 border-t border-neutral-200 bg-[#F5F5F7] flex gap-2">
-                  <input id="admin-chat-reply" type="text" required placeholder="Nhập tin nhắn trả lời khách hàng..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-neutral-200 text-xs focus:outline-none focus:ring-2 focus:ring-black" />
-                  <button type="submit" class="btn-accent px-4 py-2 rounded-xl text-xs font-bold shrink-0">Gửi trả lời</button>
+                  <input id="admin-chat-reply" type="text" required ${!activeThread ? 'disabled' : ''} placeholder="${activeThread ? 'Nhập tin nhắn trả lời ' + escapeHtml(activeThread.customerName) + '...' : 'Chưa chọn khách hàng...'}" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-neutral-200 text-xs focus:outline-none focus:ring-2 focus:ring-black disabled:opacity-50" />
+                  <button type="submit" ${!activeThread ? 'disabled' : ''} class="btn-accent px-4 py-2 rounded-xl text-xs font-bold shrink-0 disabled:opacity-50">Gửi trả lời</button>
                 </form>
               </div>
             </div>
@@ -4113,6 +4131,7 @@
       if (!th) return;
       const now = new Date().toTimeString().slice(0, 5);
       th.messages.push({ sender: 'admin', text: txt, time: now });
+      th.lastUpdated = Date.now();
       th.unreadByCustomer = (th.unreadByCustomer || 0) + 1;
       saveDB(DB);
       showToast('Đã gửi tin nhắn trả lời tới khung Chat với Admin của khách!', 'success');
@@ -4653,13 +4672,18 @@
           messages: [{ sender: 'admin', text: 'Chào bạn! Đây là kênh chat trực tiếp với Quản trị viên. Bạn cần hỗ trợ gì cứ nhắn tại đây nhé!', time: '19:30' }]
         }];
       }
-      const targetId = state.currentUser && state.currentUser.role === 'customer' ? ('thread_' + state.currentUser.id) : 'thread_default';
+      const guestSlug = (state.guestChatName || '').trim().toLowerCase().replace(/[^a-z0-9\u00C0-\u1EF9]+/gi, '_').replace(/^_|_$/g, '');
+      const targetId = state.currentUser && state.currentUser.role === 'customer'
+        ? ('thread_' + state.currentUser.id)
+        : (guestSlug ? ('thread_guest_' + guestSlug) : 'thread_default');
       let th = DB.adminChats.find(t => t.id === targetId);
       if (!th) {
         th = {
           id: targetId,
-          customerName: state.currentUser ? `${state.currentUser.name} (${state.currentUser.phone || ''})` : 'Khách truy cập',
-          unreadByAdmin: 0, unreadByCustomer: 0,
+          customerName: state.currentUser && state.currentUser.role === 'customer'
+            ? `${state.currentUser.name}${state.currentUser.phone ? ' (' + state.currentUser.phone + ')' : ''}`
+            : ((state.guestChatName || '').trim() || 'Khách truy cập'),
+          unreadByAdmin: 0, unreadByCustomer: 0, lastUpdated: Date.now(),
           messages: [{ sender: 'admin', text: 'Chào bạn! Quản trị viên đã sẵn sàng hỗ trợ bạn trực tiếp tại đây.', time: new Date().toTimeString().slice(0, 5) }]
         };
         DB.adminChats.unshift(th);
@@ -4669,9 +4693,8 @@
     }
 
     function updateGuestChatName(val) {
-      const th = getCustomerAdminThread();
-      th.customerName = (val || '').trim() || 'Khách truy cập';
-      saveDB(DB);
+      state.guestChatName = (val || '').trim();
+      renderChatMessages();
     }
 
     function switchChatTab(tab) {
@@ -4761,10 +4784,13 @@
       inp.value = '';
 
       if (state.chatTab === 'admin') {
+        const nameInp = document.getElementById('chat-guest-name');
+        if (nameInp && nameInp.value.trim()) state.guestChatName = nameInp.value.trim();
         const th = getCustomerAdminThread();
         const now = new Date().toTimeString().slice(0, 5);
         th.messages.push({ sender: 'customer', text: msg, time: now });
         th.unreadByAdmin = (th.unreadByAdmin || 0) + 1;
+        th.lastUpdated = Date.now();
         saveDB(DB);
         renderChatMessages();
         showToast('Đã gửi tin nhắn tới Admin!', 'success');
