@@ -673,10 +673,119 @@
       return seed;
     }
 
+    let cloudSyncState = { active: false, error: '', lastSig: '', storeTimer: null };
+
+    function getSyncEndpoint() {
+      try {
+        if (window.location && window.location.protocol === 'https:' && window.location.origin && window.location.origin !== 'null') {
+          return window.location.origin + '/api/sync';
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function pushCloudSync(action, payload) {
+      const ep = getSyncEndpoint();
+      if (!ep) return;
+      fetch(ep, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, payload })
+      }).then(r => r.json()).then(d => {
+        if (d && d.ok) { cloudSyncState.active = true; cloudSyncState.error = ''; }
+      }).catch(() => {});
+    }
+
+    function scheduleStoreCloudPush() {
+      if (!cloudSyncState.active) return;
+      if (typeof state === 'undefined' || !state || !state.currentUser || state.currentUser.role !== 'admin') return;
+      clearTimeout(cloudSyncState.storeTimer);
+      cloudSyncState.storeTimer = setTimeout(() => {
+        pushCloudSync('save_store', {
+          theme: DB.theme,
+          products: DB.products,
+          devices: DB.devices,
+          coupons: DB.coupons,
+          reviews: DB.reviews,
+          chatbot: DB.chatbot
+        });
+      }, 600);
+    }
+
+    async function pullCloudSync(isInitial = false) {
+      const ep = getSyncEndpoint();
+      if (!ep) return;
+      try {
+        const res = await fetch(ep, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.configured) {
+          cloudSyncState.active = false;
+          return;
+        }
+        if (data.error) {
+          cloudSyncState.active = false;
+          cloudSyncState.error = data.error;
+          return;
+        }
+        cloudSyncState.active = true;
+        cloudSyncState.error = '';
+
+        if (data.storeState && typeof data.storeState === 'object' && Object.keys(data.storeState).length > 0) {
+          if (data.storeState.theme) DB.theme = { ...getDefaultTheme(), ...data.storeState.theme };
+          if (Array.isArray(data.storeState.products) && data.storeState.products.length) DB.products = data.storeState.products;
+          if (Array.isArray(data.storeState.devices) && data.storeState.devices.length) DB.devices = data.storeState.devices;
+          if (Array.isArray(data.storeState.coupons)) DB.coupons = data.storeState.coupons;
+          if (Array.isArray(data.storeState.reviews)) DB.reviews = data.storeState.reviews;
+          if (data.storeState.chatbot) DB.chatbot = { ...DB.chatbot, ...data.storeState.chatbot };
+        } else if (isInitial) {
+          pushCloudSync('save_store', {
+            theme: DB.theme,
+            products: DB.products,
+            devices: DB.devices,
+            coupons: DB.coupons,
+            reviews: DB.reviews,
+            chatbot: DB.chatbot
+          });
+        }
+
+        if (Array.isArray(data.orders) && data.orders.length > 0) {
+          const map = new Map();
+          data.orders.forEach(o => { if (o && o.id) map.set(o.id, o); });
+          DB.orders = Array.from(map.values());
+        }
+
+        if (Array.isArray(data.adminChats) && data.adminChats.length > 0) {
+          const map = new Map();
+          data.adminChats.forEach(th => { if (th && th.id) map.set(th.id, th); });
+          DB.adminChats = Array.from(map.values());
+        }
+
+        const sig = JSON.stringify({
+          oc: DB.orders.length,
+          os: DB.orders.map(o => o.id + ':' + o.status + ':' + (o.paymentStatus || '')).join(','),
+          cc: DB.adminChats.map(c => c.id + ':' + (c.messages ? c.messages.length : 0) + ':' + (c.unreadByAdmin || 0)).join(','),
+          bn: DB.theme ? DB.theme.brandName : ''
+        });
+
+        try { localStorage.setItem(DB_KEY, JSON.stringify(DB)); } catch (e) {}
+
+        if (sig !== cloudSyncState.lastSig) {
+          cloudSyncState.lastSig = sig;
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+          if (state.chatOpen) renderChatMessages();
+          if (!isTyping) renderApp();
+          else updateNavBadges();
+        }
+      } catch (e) {}
+    }
+
     function saveDB(data) {
       try {
         localStorage.setItem(DB_KEY, JSON.stringify(data));
       } catch (e) {}
+      scheduleStoreCloudPush();
     }
 
     let DB = loadDB();
@@ -3066,6 +3175,7 @@
 
       DB.orders.unshift(newOrder);
       saveDB(DB);
+      pushCloudSync('create_order', newOrder);
       state.cart = [];
       state.appliedCoupon = '';
       persistCart();
@@ -3454,7 +3564,11 @@
               <span class="text-xs font-bold uppercase tracking-widest text-[#FF4D2D]">${escapeHtml(getBrandName().toUpperCase())} ADMIN PANEL (/admin)</span>
               <h1 class="text-2xl font-black">Hệ Thống Quản Trị Kinh Doanh</h1>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" onclick="pullCloudSync(false).then(() => showToast(cloudSyncState.active ? 'Đã đồng bộ dữ liệu mới nhất từ Supabase!' : (cloudSyncState.error ? 'Lỗi Supabase: ' + cloudSyncState.error : 'Chưa gắn biến môi trường Supabase trên Vercel'), cloudSyncState.active ? 'success' : 'info'))" class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 ${cloudSyncState.active ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-neutral-50 border-neutral-200 text-neutral-600'}">
+                <span class="w-2 h-2 rounded-full ${cloudSyncState.active ? 'bg-emerald-500' : 'bg-neutral-400'}"></span>
+                ${cloudSyncState.active ? 'Đồng bộ Supabase' : 'Chế độ cục bộ'}
+              </button>
               <button type="button" onclick="openConfigModal()" class="px-3.5 py-2 rounded-xl border border-neutral-200 text-xs font-bold hover:bg-neutral-100">Cấu hình API</button>
               <button type="button" onclick="logoutUser()" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100">Đăng xuất Admin</button>
             </div>
@@ -3876,12 +3990,12 @@
 
     function adminUpdateOrderStatus(orderId, status) {
       const o = DB.orders.find(x => x.id === orderId);
-      if (o) { o.status = status; saveDB(DB); showToast(`Đơn ${o.code} → ${status}`, 'success'); renderApp(); }
+      if (o) { o.status = status; saveDB(DB); pushCloudSync('update_order', o); showToast(`Đơn ${o.code} → ${status}`, 'success'); renderApp(); }
     }
 
     function adminConfirmPayment(orderId) {
       const o = DB.orders.find(x => x.id === orderId);
-      if (o) { o.paymentStatus = 'Đã thanh toán'; saveDB(DB); showToast(`Đã xác nhận thanh toán đơn ${o.code}`, 'success'); renderApp(); }
+      if (o) { o.paymentStatus = 'Đã thanh toán'; saveDB(DB); pushCloudSync('update_order', o); showToast(`Đã xác nhận thanh toán đơn ${o.code}`, 'success'); renderApp(); }
     }
 
     function adminDownloadDesign(orderId, itemIdx) {
@@ -4134,6 +4248,7 @@
       th.lastUpdated = Date.now();
       th.unreadByCustomer = (th.unreadByCustomer || 0) + 1;
       saveDB(DB);
+      pushCloudSync('upsert_chat', th);
       showToast('Đã gửi tin nhắn trả lời tới khung Chat với Admin của khách!', 'success');
       renderApp();
       if (state.chatOpen) renderChatMessages();
@@ -4792,6 +4907,7 @@
         th.unreadByAdmin = (th.unreadByAdmin || 0) + 1;
         th.lastUpdated = Date.now();
         saveDB(DB);
+        pushCloudSync('upsert_chat', th);
         renderChatMessages();
         showToast('Đã gửi tin nhắn tới Admin!', 'success');
         if (state.route === 'admin' && state.adminTab === 'chatbot') renderApp();
@@ -5169,6 +5285,10 @@
       state.route = valid.includes(h) ? h : 'home';
       await loadHeroVideoFromIDB();
       renderApp();
+      await pullCloudSync(true);
+      if (getSyncEndpoint()) {
+        setInterval(() => { pullCloudSync(false); }, 5000);
+      }
     });
   </script>
 </body>
