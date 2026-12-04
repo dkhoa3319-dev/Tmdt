@@ -218,8 +218,8 @@
           </div>
           <p id="footer-desc" class="text-sm leading-relaxed font-medium opacity-80">Nền tảng ốp lưng điện thoại &amp; iPad cao cấp kết hợp phòng thiết kế cá nhân hóa 2D/3D trực tuyến hàng đầu Việt Nam.</p>
           <div class="flex items-center gap-2.5 pt-1">
-            <button type="button" onclick="showToast('Kết nối Facebook: facebook.com/casestudio.vn')" class="neo-pill w-10 h-10 rounded-full bg-[#8FD8FF] text-[#141414] flex items-center justify-center" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4"></i></button>
-            <button type="button" onclick="showToast('Kết nối Instagram: @casestudio.vn')" class="neo-pill w-10 h-10 rounded-full bg-[#FF9BD2] text-[#141414] flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></button>
+            <button type="button" onclick="showToast('Kết nối Facebook: facebook.com/' + getBrandSlug() + '.vn')" class="neo-pill w-10 h-10 rounded-full bg-[#8FD8FF] text-[#141414] flex items-center justify-center" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4"></i></button>
+            <button type="button" onclick="showToast('Kết nối Instagram: @' + getBrandSlug() + '.vn')" class="neo-pill w-10 h-10 rounded-full bg-[#FF9BD2] text-[#141414] flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></button>
             <button type="button" onclick="showToast('Kết nối YouTube: ' + getBrandName() + ' Official')" class="neo-pill w-10 h-10 rounded-full bg-[#FFE055] text-[#141414] flex items-center justify-center" aria-label="YouTube"><i data-lucide="youtube" class="w-4 h-4"></i></button>
           </div>
         </div>
@@ -245,7 +245,7 @@
           <ul class="space-y-3 text-sm font-semibold">
             <li class="flex items-start gap-2.5"><span class="w-7 h-7 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i></span><span>68 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</span></li>
             <li class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-3.5 h-3.5"></i></span><span>Hotline: 1900 8868 (8:30 – 21:30)</span></li>
-            <li class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-3.5 h-3.5"></i></span><span>cskh@casestudio.vn</span></li>
+            <li class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-3.5 h-3.5"></i></span><span id="footer-contact-email">cskh@casestudio.vn</span></li>
             <li class="pt-1"><button type="button" onclick="navigate('admin')" class="neo-pill text-xs px-4 py-2 rounded-full bg-[#FCFBF2] text-[#141414] font-extrabold">Đăng nhập Quản trị (/admin)</button></li>
           </ul>
         </div>
@@ -446,16 +446,16 @@
             id: 'p1', sku: 'CS-MIN-01', name: 'Ốp Frosted Matte MagSafe Obsidian', category: 'phone',
             price: 390000, originalPrice: 450000, stock: 42,
             material: 'Nhựa cứng PC + Viền TPU', color: 'Đen nhám', style: 'Tối giản',
-            caseType: 'MagSafe', shockproof: 'Cao cấp (2.5m)',
+            caseType: 'MagSafe', shockproof: 'Cao cấp (2.5mm)',
             compatibleModels: ['iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 17', 'iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 15 Pro Max', 'Galaxy S25 Ultra'],
             image: IMG.minimal, rating: 4.9, reviewCount: 128, bestseller: true, featured: true, isNew: true,
-            description: 'Mặt lưng nhám mờ chống bám vân tay kết hợp vòng nam châm MagSafe lực hút 15N, viền TPU giảm chấn 4 góc chuẩn rơi thả 2.5m.'
+            description: 'Mặt lưng nhám mờ chống bám vân tay kết hợp vòng nam châm MagSafe lực hút 15N, viền TPU giảm chấn 4 góc chuẩn rơi thả 2.5mm.'
           },
           {
             id: 'p2', sku: 'CS-ART-02', name: 'Ốp Fluid Marble Cobalt & Terracotta', category: 'phone',
             price: 340000, originalPrice: 390000, stock: 28,
             material: 'Nhựa cứng PC cao cấp', color: 'Xanh Coban', style: 'Nghệ thuật',
-            caseType: 'In nghệ thuật', shockproof: 'Tiêu chuẩn (1.5m)',
+            caseType: 'In nghệ thuật', shockproof: 'Tiêu chuẩn (1.5mm)',
             compatibleModels: ['iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 16 Pro Max', 'iPhone 15 Pro Max', 'Galaxy S25 Ultra', 'Galaxy S25+', 'OPPO Find X8 Pro', 'Xiaomi 15 Ultra'],
             image: IMG.art, rating: 4.8, reviewCount: 84, bestseller: true, featured: true, isNew: true,
             description: 'Công nghệ in UV nổi 3 lớp chống trầy xước, giữ màu sắc nghệ thuật sắc nét bền bỉ theo thời gian.'
@@ -464,7 +464,7 @@
             id: 'p3', sku: 'CS-ANI-03', name: 'Ốp Neo-Tokyo Pastel Streetwear', category: 'phone',
             price: 290000, originalPrice: 340000, stock: 35,
             material: 'Silicone lỏng cao cấp', color: 'Pastel', style: 'Anime',
-            caseType: 'In nghệ thuật', shockproof: 'Tiêu chuẩn (1.5m)',
+            caseType: 'In nghệ thuật', shockproof: 'Tiêu chuẩn (1.5mm)',
             compatibleModels: ['iPhone 17 Pro Max', 'iPhone 17', 'iPhone 16 Pro Max', 'iPhone 16 Pro', 'Galaxy A56 5G', 'OPPO Reno 13 Pro', 'Redmi Note 14 Pro+', 'Vivo X200 Pro'],
             image: IMG.cuteAnime, rating: 4.9, reviewCount: 96, bestseller: true, featured: false, isNew: true,
             description: 'Thiết kế streetwear Nhật Bản trẻ trung, chất liệu silicone mịn tay có lớp lót microfiber bảo vệ mặt lưng máy.'
@@ -473,7 +473,7 @@
             id: 'p4', sku: 'CS-EDG-04', name: 'Ốp Titanium Carbon Armor Shockproof', category: 'phone',
             price: 520000, originalPrice: 590000, stock: 19,
             material: 'Carbon Aramid + TPU', color: 'Xám Titan', style: 'Cá tính',
-            caseType: 'Chống sốc', shockproof: 'Quân đội (3.5m)',
+            caseType: 'Chống sốc', shockproof: 'Quân đội (3.5mm)',
             compatibleModels: ['iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 16 Pro Max', 'Galaxy S25 Ultra', 'Xiaomi 15 Ultra', 'Huawei Pura 70 Ultra', 'Google Pixel 9 Pro'],
             image: IMG.edgy, rating: 5.0, reviewCount: 64, bestseller: true, featured: true, isNew: false,
             description: 'Chuẩn chống sốc quân đội MIL-STD-810G với 4 góc đệm khí Air-Cushion, nút bấm hợp kim cam nổi bật phản hồi sắc nét.'
@@ -482,7 +482,7 @@
             id: 'p5', sku: 'CS-LND-05', name: 'Ốp Misty Pine Sunrise Landscape', category: 'phone',
             price: 310000, originalPrice: 360000, stock: 31,
             material: 'Kính cường lực + Viền TPU', color: 'Xanh Rừng', style: 'Phong cảnh',
-            caseType: 'Trong suốt', shockproof: 'Cao cấp (2.5m)',
+            caseType: 'Trong suốt', shockproof: 'Cao cấp (2.5mm)',
             compatibleModels: ['iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 17', 'iPhone 16 Pro Max', 'Galaxy S25+', 'OPPO Find X8 Pro', 'Vivo X200 Pro'],
             image: IMG.landscape, rating: 4.8, reviewCount: 52, bestseller: false, featured: true, isNew: true,
             description: 'Mặt lưng phủ bóng như gương tái hiện khung cảnh bình minh rừng thông sâu lắng, viền dẻo ôm khít không ố vàng.'
@@ -491,7 +491,7 @@
             id: 'p6', sku: 'CS-IPD-06', name: 'Ốp iPad Smart Folio Magnetic Pro', category: 'ipad',
             price: 680000, originalPrice: 790000, stock: 24,
             material: 'Da thuần chay + Lưng PC mờ', color: 'Xám Than', style: 'Tối giản',
-            caseType: 'Folio gập', shockproof: 'Cao cấp (2.5m)',
+            caseType: 'Folio gập', shockproof: 'Cao cấp (2.5mm)',
             compatibleModels: ['iPad Pro M4 13 inch', 'iPad Pro M4 11 inch', 'iPad Air M3 11 inch', 'iPad Gen 10 (10.9 inch)'],
             image: IMG.ipad, rating: 4.9, reviewCount: 73, bestseller: true, featured: true, isNew: true,
             description: 'Nắp gập từ tính tự động bật/tắt màn hình, tích hợp khay giữ & sạc Apple Pencil an toàn, mặt lưng mờ chống cong vênh.'
@@ -500,7 +500,7 @@
             id: 'p7', sku: 'CS-IPD-07', name: 'Ốp iPad Clear Armor Stand 360', category: 'ipad',
             price: 590000, originalPrice: 650000, stock: 16,
             material: 'Nhựa cứng PC + Viền TPU', color: 'Trong suốt', style: 'Cá tính',
-            caseType: 'Chống sốc', shockproof: 'Quân đội (3.5m)',
+            caseType: 'Chống sốc', shockproof: 'Quân đội (3.5mm)',
             compatibleModels: ['iPad Pro M4 13 inch', 'iPad Pro M4 11 inch', 'iPad Air M3 11 inch', 'iPad Gen 10 (10.9 inch)'],
             image: IMG.ipad, rating: 4.7, reviewCount: 41, bestseller: false, featured: false, isNew: true,
             description: 'Chống va đập toàn diện 360 độ cho iPad, góc gập đa năng phục vụ vẽ minh họa và làm việc.'
@@ -509,7 +509,7 @@
             id: 'p8', sku: 'CS-CUT-08', name: 'Ốp Kawaii Cloud Pastel Soft', category: 'phone',
             price: 260000, originalPrice: 310000, stock: 50,
             material: 'Silicone lỏng cao cấp', color: 'Hồng Pastel', style: 'Dễ thương',
-            caseType: 'In nghệ thuật', shockproof: 'Tiêu chuẩn (1.5m)',
+            caseType: 'In nghệ thuật', shockproof: 'Tiêu chuẩn (1.5mm)',
             compatibleModels: ['iPhone 17 Pro Max', 'iPhone 17', 'iPhone 16 Pro', 'iPhone 15 Pro Max', 'Galaxy A56 5G', 'OPPO Reno 13 Pro', 'Redmi Note 14 Pro+'],
             image: IMG.cuteAnime, rating: 4.8, reviewCount: 67, bestseller: false, featured: true, isNew: false,
             description: 'Tông pastel ngọt ngào, cảm giác cầm nắm êm ái, dễ lau sạch mực và bụi bẩn.'
@@ -518,7 +518,7 @@
             id: 'p9', sku: 'CS-MIN-09', name: 'Ốp Ultra-Clear Anti-Yellow MagSafe', category: 'phone',
             price: 320000, originalPrice: 380000, stock: 60,
             material: 'Nhựa cứng PC quang học', color: 'Trong suốt', style: 'Tối giản',
-            caseType: 'Trong suốt', shockproof: 'Cao cấp (2.5m)',
+            caseType: 'Trong suốt', shockproof: 'Cao cấp (2.5mm)',
             compatibleModels: ['iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 17', 'iPhone 16 Pro Max', 'Galaxy S25 Ultra', 'Google Pixel 9 Pro'],
             image: IMG.minimal, rating: 4.9, reviewCount: 112, bestseller: true, featured: false, isNew: false,
             description: 'Chất liệu Bayer Đức chống ố vàng đến 18 tháng, khoe trọn màu sắc nguyên bản của thiết bị.'
@@ -604,7 +604,7 @@
             { id: 'f3', category: 'Bảo hành', q: 'Chính sách đổi trả và bảo hành như thế nào?', a: 'CASE STUDIO bảo hành 1 đổi 1 trong 30 ngày cho lỗi sản xuất hoặc in ấn và hỗ trợ đổi mẫu trong 7 ngày.' }
           ],
           logs: [
-            { id: 'l1', time: '2026-11-25 10:12', user: 'Ốp iPhone 17 Pro Max nào chống sốc tốt nhất?', bot: 'Mình gợi ý Ốp Titanium Carbon Armor Shockproof (520.000đ - chuẩn quân đội 3.5m) hoặc Ốp Frosted Matte MagSafe Obsidian (390.000đ - chuẩn 2.5m).', resolved: true },
+            { id: 'l1', time: '2026-11-25 10:12', user: 'Ốp iPhone 17 Pro Max nào chống sốc tốt nhất?', bot: 'Mình gợi ý Ốp Titanium Carbon Armor Shockproof (520.000đ - chuẩn quân đội 3.5mm) hoặc Ốp Frosted Matte MagSafe Obsidian (390.000đ - chuẩn 2.5mm).', resolved: true },
             { id: 'l2', time: '2026-11-25 11:05', user: 'Shop có nhận in ốp sỉ 500 cái cho công ty không?', bot: 'Với đơn hàng doanh nghiệp số lượng lớn, bạn vui lòng liên hệ trực tiếp Hotline 1900 8868 hoặc email cskh@casestudio.vn để nhận báo giá chiết khấu tốt nhất.', resolved: false }
           ]
         },
@@ -707,7 +707,12 @@
           devices: DB.devices,
           coupons: DB.coupons,
           reviews: DB.reviews,
-          chatbot: DB.chatbot
+          chatbot: DB.chatbot,
+          emailConfig: {
+            emailjsServiceId: (DB.integrations && DB.integrations.emailjsServiceId) || '',
+            emailjsTemplateId: (DB.integrations && DB.integrations.emailjsTemplateId) || '',
+            emailjsPublicKey: (DB.integrations && DB.integrations.emailjsPublicKey) || ''
+          }
         });
       }, 600);
     }
@@ -733,11 +738,22 @@
 
         if (data.storeState && typeof data.storeState === 'object' && Object.keys(data.storeState).length > 0) {
           if (data.storeState.theme) DB.theme = { ...getDefaultTheme(), ...data.storeState.theme };
-          if (Array.isArray(data.storeState.products) && data.storeState.products.length) DB.products = data.storeState.products;
+          if (Array.isArray(data.storeState.products) && data.storeState.products.length) {
+            DB.products = data.storeState.products.map(p => ({
+              ...p,
+              shockproof: (p.shockproof || '').replace(/([0-9]+\.?[0-9]*)m\b/g, '$1mm')
+            }));
+          }
           if (Array.isArray(data.storeState.devices) && data.storeState.devices.length) DB.devices = data.storeState.devices;
           if (Array.isArray(data.storeState.coupons)) DB.coupons = data.storeState.coupons;
           if (Array.isArray(data.storeState.reviews)) DB.reviews = data.storeState.reviews;
           if (data.storeState.chatbot) DB.chatbot = { ...DB.chatbot, ...data.storeState.chatbot };
+          if (data.storeState.emailConfig) {
+            DB.integrations = DB.integrations || {};
+            if (data.storeState.emailConfig.emailjsServiceId) DB.integrations.emailjsServiceId = data.storeState.emailConfig.emailjsServiceId;
+            if (data.storeState.emailConfig.emailjsTemplateId) DB.integrations.emailjsTemplateId = data.storeState.emailConfig.emailjsTemplateId;
+            if (data.storeState.emailConfig.emailjsPublicKey) DB.integrations.emailjsPublicKey = data.storeState.emailConfig.emailjsPublicKey;
+          }
         } else if (isInitial) {
           pushCloudSync('save_store', {
             theme: DB.theme,
@@ -757,6 +773,7 @@
 
         if (Array.isArray(data.adminChats) && data.adminChats.length > 0) {
           const map = new Map();
+          (DB.adminChats || []).forEach(th => { if (th && th.id) map.set(th.id, th); });
           data.adminChats.forEach(th => { if (th && th.id) map.set(th.id, th); });
           DB.adminChats = Array.from(map.values());
         }
@@ -929,6 +946,20 @@
       return (DB && DB.theme && DB.theme.brandName && DB.theme.brandName.trim()) ? DB.theme.brandName.trim() : 'CASE STUDIO';
     }
 
+    function getBrandSlug() {
+      const slug = getBrandName()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '');
+      return slug || 'casestudio';
+    }
+
+    function getBrandEmail() {
+      return `cskh@${getBrandSlug()}.vn`;
+    }
+
     function formatVND(n) {
       return Number(n || 0).toLocaleString('vi-VN') + 'đ';
     }
@@ -1092,6 +1123,8 @@
       if (footerStudioLink) footerStudioLink.textContent = `Custom ${brand} 2D/3D`;
       const footerCopy = document.getElementById('footer-copyright');
       if (footerCopy) footerCopy.textContent = `© 2026 ${brand} Vietnam. Thiết kế tối giản, bảo vệ tối đa.`;
+      const footerEmail = document.getElementById('footer-contact-email');
+      if (footerEmail) footerEmail.textContent = getBrandEmail();
       const chatBrandTitle = document.getElementById('chat-brand-title');
       if (chatBrandTitle) chatBrandTitle.textContent = `Trợ lý AI ${brand}`;
       if (state.chatHistory && state.chatHistory.length && state.chatHistory[0].isDefaultGreeting) {
@@ -1299,7 +1332,7 @@
                   </button>
                 </div>
                 <div class="grid grid-cols-3 gap-2.5 pt-2 max-w-md text-xs">
-                  <div class="bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] rounded-2xl p-2.5 lg:p-3 shadow-[3px_3px_0_#141414]"><div class="text-base lg:text-lg font-black">3.5m</div><div class="text-[11px] font-semibold opacity-80">Chống sốc</div></div>
+                  <div class="bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] rounded-2xl p-2.5 lg:p-3 shadow-[3px_3px_0_#141414]"><div class="text-base lg:text-lg font-black">3.5mm</div><div class="text-[11px] font-semibold opacity-80">Chống sốc</div></div>
                   <div class="bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] rounded-2xl p-2.5 lg:p-3 shadow-[3px_3px_0_#141414]"><div class="text-base lg:text-lg font-black">24h</div><div class="text-[11px] font-semibold opacity-80">In UV sắc nét</div></div>
                   <div class="bg-[#FCFBF2] text-[#141414] border-2 border-[#141414] rounded-2xl p-2.5 lg:p-3 shadow-[3px_3px_0_#141414]"><div class="text-base lg:text-lg font-black">30 ngày</div><div class="text-[11px] font-semibold opacity-80">Đổi mới 1-1</div></div>
                 </div>
@@ -2001,9 +2034,9 @@
     // =========================================================================
     const STUDIO_CASE_TYPES = [
       { id: 'clear-magsafe', name: 'Trong suốt MagSafe', pricePhone: 420000, priceIpad: 690000, rimColor: '#E5E7EB' },
-      { id: 'black-shockproof', name: 'Viền đen chống sốc 2.5m', pricePhone: 450000, priceIpad: 740000, rimColor: '#111111' },
+      { id: 'black-shockproof', name: 'Viền đen chống sốc 2.5mm', pricePhone: 450000, priceIpad: 740000, rimColor: '#111111' },
       { id: 'matte-pro', name: 'Nhám mờ cao cấp chống vân tay', pricePhone: 410000, priceIpad: 680000, rimColor: '#374151' },
-      { id: 'armor-35', name: 'Armor quân đội 3.5m', pricePhone: 520000, priceIpad: 820000, rimColor: '#1F2937' }
+      { id: 'armor-35', name: 'Armor quân đội 3.5mm', pricePhone: 520000, priceIpad: 820000, rimColor: '#1F2937' }
     ];
 
     const STICKERS = ['⚡', '✨', '🌸', '🦋', '🔥', '🌈', '⭐', '💎', '🌙', '🎧', '🌊', '🖤', '👑', '🍀', '🚀', '🎨'];
@@ -3109,6 +3142,7 @@
           if (res.ok) {
             order.emailSent = true;
             saveDB(DB);
+            pushCloudSync('update_order', order);
             return { sent: true, statusText: `✓ Đã tự động gửi email xác nhận đơn ${order.code} tới ${toEmail}` };
           }
           const errTxt = await res.text();
@@ -3173,6 +3207,7 @@
         if (c) c.used += 1;
       }
 
+      newOrder.storeName = getBrandName();
       DB.orders.unshift(newOrder);
       saveDB(DB);
       pushCloudSync('create_order', newOrder);
@@ -3697,6 +3732,21 @@
             </select>
             <input id="ap-brand" required placeholder="Thương hiệu (VD: iPhone, Samsung)" value="iPhone" class="px-3 py-2 rounded-xl bg-white border" />
             <input id="ap-models" required placeholder="Phiên bản cụ thể (cách dấu phẩy)" value="iPhone 17 Pro Max, iPhone 17 Pro, iPhone 16 Pro Max" class="sm:col-span-2 lg:col-span-3 px-3 py-2 rounded-xl bg-white border" />
+            <div class="sm:col-span-2 lg:col-span-4 bg-white rounded-xl border border-neutral-200 p-3 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+              <div id="ap-img-preview-box" class="w-14 h-14 rounded-xl bg-[#F5F5F7] border border-neutral-200 overflow-hidden flex items-center justify-center shrink-0">
+                ${state.newProductImageData ? `<img src="${state.newProductImageData}" alt="Preview" class="w-full h-full object-cover" />` : `<span class="text-[10px] font-bold text-neutral-400 text-center px-1">Chưa chọn ảnh</span>`}
+              </div>
+              <div class="flex-1 w-full space-y-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <label class="px-3.5 py-2 rounded-xl bg-black text-white font-bold cursor-pointer hover:bg-[#FF4D2D] transition inline-flex items-center gap-1.5">
+                    <input id="ap-img-file" type="file" accept="image/*" onchange="handleAdminNewProductImage(event)" class="hidden" />
+                    <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Tải hình sản phẩm từ máy
+                  </label>
+                  <button id="ap-img-clear-btn" type="button" onclick="clearAdminNewProductImage()" class="${state.newProductImageData ? '' : 'hidden '}px-3 py-2 rounded-xl bg-red-50 text-red-600 font-bold hover:bg-red-100">Xóa ảnh</button>
+                </div>
+                <input id="ap-img-url" type="url" placeholder="Hoặc dán link hình sản phẩm (https://...)" class="w-full px-3 py-1.5 rounded-lg bg-[#F5F5F7] border border-neutral-200 text-xs" />
+              </div>
+            </div>
             <div class="sm:col-span-2 lg:col-span-4 flex items-center justify-between flex-wrap gap-3">
               <label class="flex items-center gap-2 font-semibold"><input id="ap-best" type="checkbox" checked class="accent-black" /> Đánh dấu Bán chạy / Nổi bật</label>
               <button type="submit" class="btn-accent px-5 py-2.5 rounded-xl font-bold">+ Thêm sản phẩm</button>
@@ -3734,9 +3784,51 @@
       `;
     }
 
+    function handleAdminNewProductImage(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) return showToast('Vui lòng chọn tệp hình ảnh (JPG, PNG, WEBP)', 'error');
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 800;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          state.newProductImageData = cv.toDataURL('image/jpeg', 0.82);
+          const box = document.getElementById('ap-img-preview-box');
+          if (box) box.innerHTML = `<img src="${state.newProductImageData}" alt="Preview" class="w-full h-full object-cover" />`;
+          const clr = document.getElementById('ap-img-clear-btn');
+          if (clr) clr.classList.remove('hidden');
+          showToast('Đã tải hình sản phẩm mới!', 'success');
+        };
+        img.onerror = () => showToast('Không thể đọc hình ảnh này', 'error');
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearAdminNewProductImage() {
+      state.newProductImageData = '';
+      const box = document.getElementById('ap-img-preview-box');
+      if (box) box.innerHTML = '<span class="text-[10px] font-bold text-neutral-400 text-center px-1">Chưa chọn ảnh</span>';
+      const clr = document.getElementById('ap-img-clear-btn');
+      if (clr) clr.classList.add('hidden');
+      const fi = document.getElementById('ap-img-file');
+      if (fi) fi.value = '';
+    }
+
     function adminSaveProduct(e) {
       e.preventDefault();
       const cat = document.getElementById('ap-cat').value;
+      const urlInp = document.getElementById('ap-img-url');
+      const customImg = state.newProductImageData || (urlInp ? urlInp.value.trim() : '');
       const newP = {
         id: 'p_' + Date.now(), sku: 'CS-' + Math.floor(100 + Math.random() * 900),
         name: document.getElementById('ap-name').value.trim(),
@@ -3748,16 +3840,17 @@
         color: document.getElementById('ap-color').value.trim(),
         style: document.getElementById('ap-style').value,
         caseType: cat === 'ipad' ? 'Folio gập' : 'MagSafe',
-        shockproof: 'Cao cấp (2.5m)',
+        shockproof: 'Cao cấp (2.5mm)',
         brand: (document.getElementById('ap-brand') ? document.getElementById('ap-brand').value.trim() : ''),
         compatibleModels: document.getElementById('ap-models').value.split(',').map(s => s.trim()).filter(Boolean),
-        image: cat === 'ipad' ? IMG.ipad : IMG.minimal,
+        image: customImg || (cat === 'ipad' ? IMG.ipad : IMG.minimal),
         rating: 5.0, reviewCount: 0,
         bestseller: document.getElementById('ap-best').checked,
         featured: true, isNew: true,
         description: `Sản phẩm mới được quản trị viên thêm trực tiếp từ hệ thống Admin ${getBrandName()}.`
       };
       DB.products.unshift(newP);
+      state.newProductImageData = '';
       saveDB(DB);
       showToast('Đã thêm sản phẩm mới và đồng bộ ra cửa hàng!', 'success');
       renderApp();
@@ -3956,7 +4049,7 @@
                   <div>
                     <span class="font-black text-sm">${escapeHtml(o.code)}</span>
                     <span class="text-xs text-neutral-500 ml-2">${o.createdAt} • ${escapeHtml(o.customerName)} (${escapeHtml(o.customerPhone)})${o.customerEmail ? ' • ' + escapeHtml(o.customerEmail) : ''}</span>
-                    ${o.customerEmail ? `<button type="button" onclick="adminResendOrderEmail('${o.id}')" class="ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${o.emailSent ? 'bg-emerald-50 text-emerald-700' : 'bg-neutral-100 text-neutral-700 hover:bg-black hover:text-white'}">${o.emailSent ? '✓ Đã gửi email' : 'Gửi email xác nhận'}</button>` : ''}
+                    ${o.customerEmail ? `<span class="inline-block ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${o.emailSent ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">${o.emailSent ? '✓ Đã gửi email tự động' : 'Chưa gửi email (cần cài EmailJS / Resend)'}</span>` : ''}
                   </div>
                   <div class="flex items-center gap-2 flex-wrap">
                     <select onchange="adminUpdateOrderStatus('${o.id}', this.value)" class="px-3 py-1.5 rounded-xl bg-[#F5F5F7] border text-xs font-bold">
@@ -4778,38 +4871,52 @@
     // =========================================================================
     // 14. FLOATING AI CHATBOT (LIVE GEMINI API + REAL DB GROUNDING)
     // =========================================================================
-    function getCustomerAdminThread() {
-      if (!Array.isArray(DB.adminChats) || !DB.adminChats.length) {
-        DB.adminChats = [{
-          id: 'thread_default',
-          customerName: state.currentUser ? state.currentUser.name : 'Khách truy cập',
-          unreadByAdmin: 0, unreadByCustomer: 0,
-          messages: [{ sender: 'admin', text: 'Chào bạn! Đây là kênh chat trực tiếp với Quản trị viên. Bạn cần hỗ trợ gì cứ nhắn tại đây nhé!', time: '19:30' }]
-        }];
+    function getGuestSessionId() {
+      try {
+        let sid = localStorage.getItem('case_studio_guest_sid_v1');
+        if (!sid) {
+          sid = 'g_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem('case_studio_guest_sid_v1', sid);
+        }
+        return sid;
+      } catch (e) {
+        if (!state._memGuestSid) state._memGuestSid = 'g_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        return state._memGuestSid;
       }
-      const guestSlug = (state.guestChatName || '').trim().toLowerCase().replace(/[^a-z0-9\u00C0-\u1EF9]+/gi, '_').replace(/^_|_$/g, '');
-      const targetId = state.currentUser && state.currentUser.role === 'customer'
-        ? ('thread_' + state.currentUser.id)
-        : (guestSlug ? ('thread_guest_' + guestSlug) : 'thread_default');
+    }
+
+    function getCustomerAdminThread() {
+      if (!Array.isArray(DB.adminChats)) DB.adminChats = [];
+      const isLoggedCustomer = state.currentUser && state.currentUser.role === 'customer';
+      const sid = getGuestSessionId();
+      const targetId = isLoggedCustomer ? ('thread_u_' + state.currentUser.id) : ('thread_' + sid);
       let th = DB.adminChats.find(t => t.id === targetId);
       if (!th) {
+        const shortTag = sid.slice(-4).toUpperCase();
         th = {
           id: targetId,
-          customerName: state.currentUser && state.currentUser.role === 'customer'
+          customerName: isLoggedCustomer
             ? `${state.currentUser.name}${state.currentUser.phone ? ' (' + state.currentUser.phone + ')' : ''}`
-            : ((state.guestChatName || '').trim() || 'Khách truy cập'),
+            : ((state.guestChatName || '').trim() || `Khách #${shortTag}`),
           unreadByAdmin: 0, unreadByCustomer: 0, lastUpdated: Date.now(),
           messages: [{ sender: 'admin', text: 'Chào bạn! Quản trị viên đã sẵn sàng hỗ trợ bạn trực tiếp tại đây.', time: new Date().toTimeString().slice(0, 5) }]
         };
         DB.adminChats.unshift(th);
-        saveDB(DB);
+        try { localStorage.setItem(DB_KEY, JSON.stringify(DB)); } catch (e) {}
       }
       return th;
     }
 
     function updateGuestChatName(val) {
-      state.guestChatName = (val || '').trim();
-      renderChatMessages();
+      const cleaned = (val || '').trim();
+      state.guestChatName = cleaned;
+      const th = getCustomerAdminThread();
+      const shortTag = getGuestSessionId().slice(-4).toUpperCase();
+      th.customerName = cleaned || `Khách #${shortTag}`;
+      try { localStorage.setItem(DB_KEY, JSON.stringify(DB)); } catch (e) {}
+      if ((th.messages || []).some(m => m.sender === 'customer')) {
+        pushCloudSync('upsert_chat', th);
+      }
     }
 
     function switchChatTab(tab) {
@@ -4830,7 +4937,7 @@
         if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Trò chuyện trực tiếp với Admin';
         const th = getCustomerAdminThread();
         const nameInp = document.getElementById('chat-guest-name');
-        if (nameInp) nameInp.value = th.customerName === 'Khách truy cập' ? '' : th.customerName;
+        if (nameInp) nameInp.value = (!th.customerName || th.customerName === 'Khách truy cập' || th.customerName.startsWith('Khách #')) ? '' : th.customerName;
         if (th.unreadByCustomer > 0) { th.unreadByCustomer = 0; saveDB(DB); }
       } else {
         aiBtn.className = 'py-1.5 rounded-lg bg-black text-white transition flex items-center justify-center gap-1.5';
@@ -5073,7 +5180,7 @@
         p.compatibleModels.some(m => q.includes(m.toLowerCase())) ||
         q.includes(p.style.toLowerCase()) ||
         (q.includes('ipad') && p.category === 'ipad') ||
-        (q.includes('chống sốc') && p.shockproof.includes('3.5m')) ||
+        (q.includes('chống sốc') && p.shockproof.includes('3.5mm')) ||
         (q.includes('magsafe') && p.caseType === 'MagSafe')
       ).slice(0, 3);
 
@@ -5088,7 +5195,7 @@
 
       return {
         resolved: false,
-        reply: `Cảm ơn bạn đã nhắn cho ${getBrandName()}! Hiện câu hỏi này nằm ngoài dữ liệu tự động của mình. Bạn có thể liên hệ nhân viên tư vấn qua Hotline 1900 8868 hoặc cskh@casestudio.vn để được hỗ trợ chính xác nhất nhé.`
+        reply: `Cảm ơn bạn đã nhắn cho ${getBrandName()}! Hiện câu hỏi này nằm ngoài dữ liệu tự động của mình. Bạn có thể liên hệ nhân viên tư vấn qua Hotline 1900 8868 hoặc ${getBrandEmail()} để được hỗ trợ chính xác nhất nhé.`
       };
     }
 
@@ -5112,7 +5219,7 @@
           <button type="button" onclick="closeModal()" class="absolute top-4 right-4 p-2 rounded-full bg-neutral-100"><i data-lucide="x" class="w-5 h-5"></i></button>
           <h2 class="text-2xl font-black">${isShip ? 'Chính Sách Vận Chuyển' : 'Chính Sách Bảo Hành & Đổi Trả'}</h2>
           <p class="text-sm text-neutral-700 leading-relaxed">${escapeHtml(isShip ? DB.chatbot.shippingPolicy : DB.chatbot.warrantyPolicy)}</p>
-          <div class="text-xs text-neutral-500 pt-2 border-t">Mọi thắc mắc vui lòng liên hệ Hotline 1900 8868 hoặc email cskh@casestudio.vn.</div>
+          <div class="text-xs text-neutral-500 pt-2 border-t">Mọi thắc mắc vui lòng liên hệ Hotline 1900 8868 hoặc email ${escapeHtml(getBrandEmail())}.</div>
         </div>
       `;
       openModal();

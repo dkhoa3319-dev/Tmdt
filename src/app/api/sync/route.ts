@@ -81,6 +81,38 @@ export async function POST(req: NextRequest) {
     }
 
     if ((action === 'create_order' || action === 'update_order') && payload && payload.id) {
+      let emailSent = Boolean(payload.emailSent);
+      if (action === 'create_order' && !emailSent && payload.customerEmail && process.env.RESEND_API_KEY) {
+        try {
+          const items = Array.isArray(payload.items) ? payload.items : [];
+          const rowsHtml = items.map((it: any) =>
+            `<li><strong>${it.name}</strong> (${it.deviceModel || ''}) × ${it.qty || it.quantity || 1} — ${(Number(it.price || it.unitPrice || 0) * Number(it.qty || it.quantity || 1)).toLocaleString('vi-VN')}đ</li>`
+          ).join('');
+          const storeName = payload.storeName || 'Cái tiệm lộn xộn';
+          const mailRes = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${process.env.RESEND_API_KEY}`
+            },
+            body: JSON.stringify({
+              from: process.env.ORDER_FROM_EMAIL || `${storeName} <onboarding@resend.dev>`,
+              to: [String(payload.customerEmail).trim()],
+              subject: `Xác nhận đơn hàng ${payload.code} — ${storeName}`,
+              html: `<h2>Cảm ơn ${payload.customerName || 'bạn'} đã đặt hàng tại ${storeName}!</h2>
+                <p>Mã đơn hàng: <strong>${payload.code}</strong></p>
+                <ul>${rowsHtml}</ul>
+                <p><strong>Tổng thanh toán:</strong> ${Number(payload.total || 0).toLocaleString('vi-VN')}đ (${payload.paymentMethod || 'COD'})</p>
+                <p><strong>Địa chỉ giao hàng:</strong> ${payload.address || ''}</p>`
+            })
+          });
+          if (mailRes.ok) {
+            emailSent = true;
+            payload.emailSent = true;
+          }
+        } catch (e) {}
+      }
+
       const { error } = await supabase.from('sync_orders').upsert({
         id: String(payload.id),
         order_code: String(payload.code || payload.id),
@@ -92,7 +124,7 @@ export async function POST(req: NextRequest) {
         updated_at: new Date().toISOString()
       });
       if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
-      return NextResponse.json({ ok: true });
+      return NextResponse.json({ ok: true, emailSent });
     }
 
     if (action === 'upsert_chat' && payload && payload.id) {
