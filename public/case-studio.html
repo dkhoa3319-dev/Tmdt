@@ -38,6 +38,36 @@
       --accent-hover: #352b35;
     }
     * { box-sizing: border-box; }
+    body.is-booting {
+      background-color: #191a1e !important;
+      overflow: hidden;
+    }
+    #app-boot-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #191a1e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    #app-boot-veil.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .boot-spinner {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 2px solid rgba(251, 246, 242, 0.16);
+      border-top-color: #fbf6f2;
+      animation: boot-spin 0.75s linear infinite;
+    }
+    @keyframes boot-spin {
+      to { transform: rotate(360deg); }
+    }
     body {
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
       background-color: var(--cream);
@@ -712,7 +742,8 @@
     #app-root.is-subpage { padding-top: 92px; }
   </style>
 </head>
-<body class="antialiased selection:bg-[#201a20] selection:text-[#fbf6f2]">
+<body class="is-booting antialiased selection:bg-[#201a20] selection:text-[#fbf6f2]">
+  <div id="app-boot-veil" aria-hidden="true"><div class="boot-spinner"></div></div>
   <!-- SINGLE SHARED WEBGL CANVAS FOR TRAVELLING 3D PACKS (Z 2) -->
   <canvas id="gl"></canvas>
   <!-- MAGICAL SILK LIGHT RIBBONS, SHOOTING STARS & GLITTER FX CANVAS (Z 4) -->
@@ -743,8 +774,8 @@
   <!-- FIXED DEWBI + CASE STUDIO NAVIGATION (Z 50) -->
   <header id="dw-nav">
     <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 shrink-0 group">
-      <span id="store-logo-box" class="w-8 h-8 rounded-full bg-[#201a20] text-[#fbf6f2] flex items-center justify-center font-black text-xs tracking-tighter overflow-hidden shrink-0">DW</span>
-      <span id="store-brand-name" class="dw-brand-text">DEWBI</span>
+      <span id="store-logo-box" class="w-8 h-8 rounded-full bg-[#201a20] text-[#fbf6f2] flex items-center justify-center font-black text-xs tracking-tighter overflow-hidden shrink-0"></span>
+      <span id="store-brand-name" class="dw-brand-text"></span>
     </button>
 
     <nav class="hidden" aria-label="Điều hướng chính">
@@ -791,8 +822,8 @@
       <div class="max-w-7xl mx-auto px-6 sm:px-10 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div class="space-y-4">
           <div class="flex items-center gap-2.5">
-            <span id="footer-logo-box" class="w-9 h-9 rounded-full bg-[#f2cd78] text-[#201a20] flex items-center justify-center font-black text-xs overflow-hidden shrink-0">DW</span>
-            <span id="footer-brand-name" class="font-extrabold tracking-[0.06em] uppercase text-lg">CASE STUDIO</span>
+            <span id="footer-logo-box" class="w-9 h-9 rounded-full bg-[#f2cd78] text-[#201a20] flex items-center justify-center font-black text-xs overflow-hidden shrink-0"></span>
+            <span id="footer-brand-name" class="font-extrabold tracking-[0.06em] uppercase text-lg"></span>
           </div>
           <p id="footer-desc" class="text-sm leading-relaxed text-white/65">Nền tảng ốp lưng điện thoại &amp; iPad cao cấp kết hợp phòng thiết kế cá nhân hóa 2D/3D trực tuyến hàng đầu Việt Nam.</p>
           <div class="flex items-center gap-2.5 pt-1">
@@ -6168,14 +6199,42 @@
       }
     });
 
-    // Boot
+    // Boot (anti-FOUC veil dismissal)
+    function dismissBootVeil() {
+      document.body.classList.remove('is-booting');
+      const veil = document.getElementById('app-boot-veil');
+      if (veil && !veil.classList.contains('is-hidden')) {
+        veil.classList.add('is-hidden');
+        setTimeout(() => { veil.remove(); }, 340);
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
+      const safetyTimer = setTimeout(dismissBootVeil, 2400);
+      const hasLocalCache = !!localStorage.getItem(DB_KEY);
       const h = (window.location.hash || '#home').replace('#', '');
       const valid = ['home', 'phone', 'ipad', 'collections', 'studio', 'tracking', 'account', 'admin'];
       state.route = valid.includes(h) ? h : 'home';
       await loadHeroVideoFromIDB();
       renderApp();
-      await pullCloudSync(true);
+
+      if (hasLocalCache) {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          clearTimeout(safetyTimer);
+          dismissBootVeil();
+        }));
+        await pullCloudSync(true);
+      } else {
+        await Promise.race([
+          pullCloudSync(true),
+          new Promise(resolve => setTimeout(resolve, 1500))
+        ]);
+        requestAnimationFrame(() => {
+          clearTimeout(safetyTimer);
+          dismissBootVeil();
+        });
+      }
+
       if (getSyncEndpoint()) {
         setInterval(() => { pullCloudSync(false); }, 5000);
       }
