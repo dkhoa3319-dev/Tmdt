@@ -770,7 +770,7 @@
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden fixed top-[68px] left-4 right-4 sm:left-auto sm:right-6 sm:w-72 z-50 rounded-2xl border border-[#201a20]/10 bg-[#fbf6f2]/95 backdrop-blur-xl shadow-2xl px-4 py-3 space-y-1 text-sm font-medium text-[#201a20]">
+    <div id="mobile-menu" class="hidden fixed top-[68px] left-4 right-4 sm:left-auto sm:right-6 sm:w-72 z-[95] rounded-2xl border border-[#201a20]/10 bg-[#fbf6f2]/95 backdrop-blur-xl shadow-2xl px-4 py-3 space-y-1 text-sm font-medium text-[#201a20]">
       <button type="button" onclick="navigate('home');toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-black/5">Trang chủ</button>
       <button type="button" onclick="navigate('phone');toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-black/5">Ốp lưng điện thoại</button>
       <button type="button" onclick="navigate('ipad');toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-black/5">Ốp lưng iPad</button>
@@ -835,7 +835,7 @@
   </footer>
 
   <!-- CART DRAWER -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+  <div id="cart-drawer" class="fixed inset-0 z-[115] hidden">
     <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
     <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
       <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between">
@@ -851,7 +851,7 @@
   </div>
 
   <!-- GENERIC MODAL CONTAINER (Product Detail, Checkout, Policy, Config, Admin Submodals) -->
-  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+  <div id="modal-backdrop" class="fixed inset-0 z-[120] hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
     <div id="modal-panel" class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto relative"></div>
   </div>
 
@@ -909,7 +909,7 @@
   </div>
 
   <!-- TOAST CONTAINER -->
-  <div id="toast-container" class="fixed bottom-5 left-5 z-50 space-y-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-5 left-5 z-[130] space-y-2 pointer-events-none"></div>
 
   <script>
     // =========================================================================
@@ -6229,7 +6229,7 @@
           // Smooth curved bumper bezel along edges, flat protective back in middle
           const bevelX = Math.pow(Math.max(0, 1 - Math.pow(ex, 6)), 0.45);
           const bevelY = Math.pow(Math.max(0, 1 - Math.pow(ey, 8)), 0.45);
-          const z = 0.015 + 0.042 * bevelX * bevelY;
+          const z = 0.012 + 0.018 * bevelX * bevelY;
           pos.setZ(i, sign * z);
           if (mirrorU) uv.setX(i, 1 - u);
         }
@@ -6578,20 +6578,42 @@
       ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
     }
 
+    function sampleImageEdgeColor(img) {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 16; c.height = 16;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, 16, 16);
+        const d = ctx.getImageData(0, 0, 16, 16).data;
+        const pts = [[0,0],[15,0],[0,15],[15,15],[8,0],[8,15],[0,8],[15,8]];
+        let r = 0, g = 0, b = 0, n = 0;
+        for (const [x, y] of pts) {
+          const p = (y * 16 + x) * 4;
+          if (d[p + 3] > 200) {
+            r += d[p]; g += d[p + 1]; b += d[p + 2]; n++;
+          }
+        }
+        if (n === 0) return '#ffffff';
+        return `rgb(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)})`;
+      } catch (e) {
+        return '#ffffff';
+      }
+    }
+
     function buildCaseTextures(item, idx, loadedImg, cleanObj) {
       const W = 540;
       const H = Math.round(W * BH);
       const pad = Math.round(W * 0.02);
       const rad = Math.round(W * 0.08);
 
-      // ===== FRONT TEXTURE (CRISP WHITE GALLERY CARD FRAME — NEVER CLASHES WITH BACKGROUND) =====
+      // ===== FRONT TEXTURE (100% EXACT UPLOADED IMAGE AS-IS — NO CROPPING, NO BACKGROUND STRIPPING) =====
       const cf = document.createElement('canvas');
       cf.width = W; cf.height = H;
       const xf = cf.getContext('2d');
       xf.clearRect(0, 0, W, H);
 
       const cardPad = Math.round(W * 0.02);
-      const cardRad = Math.round(W * 0.095);
+      const cardRad = Math.round(W * 0.08);
       const cardW = W - cardPad * 2;
       const cardH = H - cardPad * 2;
 
@@ -6599,51 +6621,30 @@
       roundRectPath(xf, cardPad, cardPad, cardW, cardH, cardRad);
       xf.clip();
 
-      // Clean studio white gallery card backing so every phone case pops against any background color
-      const cardBg = xf.createLinearGradient(0, cardPad, 0, cardPad + cardH);
-      cardBg.addColorStop(0, '#ffffff');
-      cardBg.addColorStop(1, '#f8f7f5');
-      xf.fillStyle = cardBg;
-      xf.fillRect(cardPad, cardPad, cardW, cardH);
-
-      const innerPadX = Math.round(W * 0.085);
-      const innerPadY = Math.round(H * 0.075);
-      const drawW = cardW - innerPadX * 2;
-      const drawH = cardH - innerPadY * 2;
-
-      if (cleanObj && cleanObj.isCutout && cleanObj.canvas) {
-        xf.save();
-        xf.shadowColor = 'rgba(20, 20, 26, 0.16)';
-        xf.shadowBlur = 22;
-        xf.shadowOffsetX = 0;
-        xf.shadowOffsetY = 10;
-        drawContainImage(xf, cleanObj.canvas, cardPad + innerPadX, cardPad + innerPadY, drawW, drawH);
-        xf.restore();
-      } else if (loadedImg) {
-        xf.save();
-        roundRectPath(xf, cardPad + innerPadX * 0.45, cardPad + innerPadY * 0.45, cardW - innerPadX * 0.9, cardH - innerPadY * 0.9, Math.round(W * 0.06));
-        xf.clip();
-        drawContainImage(xf, loadedImg, cardPad + innerPadX * 0.45, cardPad + innerPadY * 0.45, cardW - innerPadX * 0.9, cardH - innerPadY * 0.9);
-        xf.restore();
+      if (loadedImg) {
+        xf.fillStyle = sampleImageEdgeColor(loadedImg);
+        xf.fillRect(cardPad, cardPad, cardW, cardH);
+        // Draw the exact uploaded image uncropped and unaltered
+        drawContainImage(xf, loadedImg, cardPad, cardPad, cardW, cardH);
       } else {
         xf.fillStyle = item.bgColor;
-        xf.fillRect(cardPad + innerPadX, cardPad + innerPadY, drawW, drawH);
+        xf.fillRect(cardPad, cardPad, cardW, cardH);
       }
 
-      // Subtle studio light sheen across the card
+      // Very subtle studio sheen only
       const sheenF = xf.createLinearGradient(0, 0, W, 0);
-      sheenF.addColorStop(0, 'rgba(0,0,0,0.035)');
-      sheenF.addColorStop(0.24, 'rgba(255,255,255,0.12)');
+      sheenF.addColorStop(0, 'rgba(0,0,0,0.03)');
+      sheenF.addColorStop(0.24, 'rgba(255,255,255,0.06)');
       sheenF.addColorStop(0.5, 'rgba(255,255,255,0)');
-      sheenF.addColorStop(1, 'rgba(0,0,0,0.045)');
+      sheenF.addColorStop(1, 'rgba(0,0,0,0.04)');
       xf.fillStyle = sheenF;
       xf.fillRect(cardPad, cardPad, cardW, cardH);
       xf.restore();
 
-      // Refined hairline border around the white card frame so it stays crisp on light backdrops too
+      // Clean subtle frame outline to separate from any backdrop without altering the photo
       xf.save();
       roundRectPath(xf, cardPad + 1, cardPad + 1, cardW - 2, cardH - 2, cardRad);
-      xf.strokeStyle = 'rgba(32, 26, 32, 0.10)';
+      xf.strokeStyle = 'rgba(255, 255, 255, 0.28)';
       xf.lineWidth = 2;
       xf.stroke();
       xf.restore();
@@ -6835,10 +6836,10 @@
 
         // Draw artwork onto offscreen mask canvas clipped by expanding organic light blooms
         morphMaskCtx.save();
-        if (cleanObj && cleanObj.isCutout && cleanObj.canvas) {
-          drawContainImage(morphMaskCtx, cleanObj.canvas, pad, pad, W - pad * 2, H - pad * 2);
-        } else if (img) {
-          drawCoverImage(morphMaskCtx, img, pad, pad, W - pad * 2, H - pad * 2);
+        if (img) {
+          morphMaskCtx.fillStyle = sampleImageEdgeColor(img);
+          morphMaskCtx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+          drawContainImage(morphMaskCtx, img, pad, pad, W - pad * 2, H - pad * 2);
         } else {
           morphMaskCtx.fillStyle = item.bgColor;
           morphMaskCtx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
@@ -6901,10 +6902,10 @@
           const fullA = clamp((reveal - 0.82) / 0.16, 0, 1);
           morphCtx.save();
           morphCtx.globalAlpha = fullA;
-          if (cleanObj && cleanObj.isCutout && cleanObj.canvas) {
-            drawContainImage(morphCtx, cleanObj.canvas, pad, pad, W - pad * 2, H - pad * 2);
-          } else if (img) {
-            drawCoverImage(morphCtx, img, pad, pad, W - pad * 2, H - pad * 2);
+          if (img) {
+            morphCtx.fillStyle = sampleImageEdgeColor(img);
+            morphCtx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+            drawContainImage(morphCtx, img, pad, pad, W - pad * 2, H - pad * 2);
           }
           morphCtx.restore();
         }
@@ -6936,13 +6937,7 @@
       morphCtx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
       morphCtx.restore();
 
-      // Clip morph surface to exact uploaded phone case silhouette (no excess white slab)
-      if (cleanObj && cleanObj.isCutout && cleanObj.canvas) {
-        morphCtx.save();
-        morphCtx.globalCompositeOperation = 'destination-in';
-        drawContainImage(morphCtx, cleanObj.canvas, pad, pad, W - pad * 2, H - pad * 2);
-        morphCtx.restore();
-      }
+
 
       morphTex.needsUpdate = true;
     }
@@ -6980,7 +6975,7 @@
           if (this.itemIdx === mi || !caseTextures[mi]) return;
           this.itemIdx = mi;
           this.fMat.map = caseTextures[mi].frontTex;
-          this.bMat.map = caseTextures[mi].backTex;
+          this.bMat.map = caseTextures[mi].frontTex;
           this.fMat.needsUpdate = true;
           this.bMat.needsUpdate = true;
         },
@@ -7704,7 +7699,9 @@
 
             updateMorphTexture(items[activeIdx], loadedImages[activeIdx], revealArt, sweepP, now * 0.001, cleanProductCanvases[activeIdx]);
             traveller.fMat.map = morphTex;
+            traveller.bMat.map = morphTex;
             traveller.fMat.needsUpdate = true;
+            traveller.bMat.needsUpdate = true;
 
             // Keep atmospheric aura & "Thiết kế ốp ngay" CTA solid as #dw-transform-sticky scrolls upward
             if (trAura) {
@@ -7939,7 +7936,9 @@
             // Restore regular item texture & clear FX canvas outside #transform
             if (traveller && caseTextures[modN(jT, N)] && traveller.fMat.map !== caseTextures[modN(jT, N)].frontTex) {
               traveller.fMat.map = caseTextures[modN(jT, N)].frontTex;
+              traveller.bMat.map = caseTextures[modN(jT, N)].frontTex;
               traveller.fMat.needsUpdate = true;
+              traveller.bMat.needsUpdate = true;
             }
             if (fxCtx && fxCanvas) fxCtx.clearRect(0, 0, vw, vh);
             if (trAura) trAura.style.opacity = '0';
