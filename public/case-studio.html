@@ -278,6 +278,43 @@
       white-space: nowrap;
       transition: color 0.45s ease;
     }
+    /* Adaptive high-contrast footer text when footerBg is light (e.g. #FFF7D6, #fbf6f2) */
+    #store-footer-card.footer-light {
+      border-top-color: rgba(32, 26, 32, 0.12) !important;
+      color: #201a20 !important;
+    }
+    #store-footer-card.footer-light > div:first-child h4 {
+      color: #201a20 !important;
+      font-weight: 700;
+    }
+    #store-footer-card.footer-light > div:first-child p,
+    #store-footer-card.footer-light > div:first-child ul,
+    #store-footer-card.footer-light > div:first-child li,
+    #store-footer-card.footer-light > div:first-child span:not(#footer-logo-box) {
+      color: rgba(32, 26, 32, 0.84) !important;
+    }
+    #store-footer-card.footer-light > div:first-child #footer-brand-name {
+      color: #201a20 !important;
+    }
+    #store-footer-card.footer-light > div:first-child button:not(#footer-studio-link) {
+      color: #201a20 !important;
+    }
+    #store-footer-card.footer-light > div:first-child button:not(#footer-studio-link):hover {
+      opacity: 0.72;
+    }
+    #store-footer-card.footer-light > div:first-child li span.rounded-full {
+      background-color: rgba(32, 26, 32, 0.08) !important;
+      color: #201a20 !important;
+    }
+    #store-footer-card.footer-light > div:first-child button[onclick*="navigate('admin')"] {
+      background-color: #201a20 !important;
+      color: #fbf6f2 !important;
+    }
+    #store-footer-card.footer-light > div:first-child button[onclick*="navigate('admin')"]:hover {
+      background-color: #352b35 !important;
+      opacity: 1;
+    }
+
     #flavors.flav-dark #title {
       color: #fbf6f2;
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.28);
@@ -710,7 +747,7 @@
       <span id="store-brand-name" class="dw-brand-text">DEWBI</span>
     </button>
 
-    <nav class="hidden md:flex items-center gap-1" aria-label="Điều hướng chính">
+    <nav class="hidden" aria-label="Điều hướng chính">
       <button type="button" data-nav="home" onclick="navigate('home')" class="nav-btn dw-nav-link is-active">Trang chủ</button>
       <button type="button" data-nav="phone" onclick="navigate('phone')" class="nav-btn dw-nav-link">Ốp điện thoại</button>
       <button type="button" data-nav="ipad" onclick="navigate('ipad')" class="nav-btn dw-nav-link">Ốp iPad</button>
@@ -728,12 +765,12 @@
         <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
         <span id="nav-cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#201a20] text-[#fbf6f2] text-[10px] font-bold flex items-center justify-center">0</span>
       </button>
-      <button type="button" onclick="toggleMobileMenu()" class="md:hidden dw-util-pill p-2 rounded-full" aria-label="Menu">
+      <button type="button" onclick="toggleMobileMenu()" class="dw-util-pill p-2 rounded-full" aria-label="Menu">
         <i data-lucide="menu" class="w-4 h-4"></i>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden fixed top-[68px] left-4 right-4 z-50 rounded-2xl border border-[#201a20]/10 bg-[#fbf6f2]/95 backdrop-blur-xl shadow-2xl px-4 py-3 space-y-1 text-sm font-medium text-[#201a20]">
+    <div id="mobile-menu" class="hidden fixed top-[68px] left-4 right-4 sm:left-auto sm:right-6 sm:w-72 z-50 rounded-2xl border border-[#201a20]/10 bg-[#fbf6f2]/95 backdrop-blur-xl shadow-2xl px-4 py-3 space-y-1 text-sm font-medium text-[#201a20]">
       <button type="button" onclick="navigate('home');toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-black/5">Trang chủ</button>
       <button type="button" onclick="navigate('phone');toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-black/5">Ốp lưng điện thoại</button>
       <button type="button" onclick="navigate('ipad');toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-black/5">Ốp lưng iPad</button>
@@ -1695,9 +1732,10 @@
         let isDarkFooter = false;
         if (hex.length === 6) {
           const lum = (0.299 * parseInt(hex.slice(0,2),16) + 0.587 * parseInt(hex.slice(2,4),16) + 0.114 * parseInt(hex.slice(4,6),16));
-          isDarkFooter = lum < 120;
+          isDarkFooter = lum < 140;
         }
-        footerCard.style.color = isDarkFooter ? '#FFFFFF' : '#141414';
+        footerCard.style.color = isDarkFooter ? '#fbf6f2' : '#201a20';
+        footerCard.classList.toggle('footer-light', !isDarkFooter);
       }
       const footerDesc = document.getElementById('footer-desc');
       if (footerDesc) footerDesc.textContent = t.footerDesc;
@@ -2131,7 +2169,7 @@
         </section>
 
         <!-- ===== EXISTING STOREFRONT CONTINUATION (ALL ORIGINAL FEATURES PRESERVED) ===== -->
-        <div id="home-storefront-rest" class="bg-[#fbf6f2] text-[#201a20] pt-14 pb-16">
+        <div id="home-storefront-rest" class="relative z-10 bg-[#fbf6f2] text-[#201a20] pt-14 pb-16">
           <section class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="flex items-end justify-between mb-6">
               <div>
@@ -6546,47 +6584,69 @@
       const pad = Math.round(W * 0.02);
       const rad = Math.round(W * 0.08);
 
-      // ===== FRONT TEXTURE (EXACT UPLOADED PRODUCT SILHOUETTE — NO EXCESS BACKING SLAB) =====
+      // ===== FRONT TEXTURE (CRISP WHITE GALLERY CARD FRAME — NEVER CLASHES WITH BACKGROUND) =====
       const cf = document.createElement('canvas');
       cf.width = W; cf.height = H;
       const xf = cf.getContext('2d');
       xf.clearRect(0, 0, W, H);
 
       const cardPad = Math.round(W * 0.02);
-      const cardRad = Math.round(W * 0.08);
+      const cardRad = Math.round(W * 0.095);
+      const cardW = W - cardPad * 2;
+      const cardH = H - cardPad * 2;
+
+      xf.save();
+      roundRectPath(xf, cardPad, cardPad, cardW, cardH, cardRad);
+      xf.clip();
+
+      // Clean studio white gallery card backing so every phone case pops against any background color
+      const cardBg = xf.createLinearGradient(0, cardPad, 0, cardPad + cardH);
+      cardBg.addColorStop(0, '#ffffff');
+      cardBg.addColorStop(1, '#f8f7f5');
+      xf.fillStyle = cardBg;
+      xf.fillRect(cardPad, cardPad, cardW, cardH);
+
+      const innerPadX = Math.round(W * 0.085);
+      const innerPadY = Math.round(H * 0.075);
+      const drawW = cardW - innerPadX * 2;
+      const drawH = cardH - innerPadY * 2;
 
       if (cleanObj && cleanObj.isCutout && cleanObj.canvas) {
-        // Pure transparent background — draw ONLY the extracted phone case silhouette
-        drawContainImage(xf, cleanObj.canvas, cardPad, cardPad, W - cardPad * 2, H - cardPad * 2);
         xf.save();
-        xf.globalCompositeOperation = 'source-atop';
-        const sheenF = xf.createLinearGradient(0, 0, W, 0);
-        sheenF.addColorStop(0, 'rgba(0,0,0,0.04)');
-        sheenF.addColorStop(0.24, 'rgba(255,255,255,0.08)');
-        sheenF.addColorStop(0.5, 'rgba(255,255,255,0)');
-        sheenF.addColorStop(1, 'rgba(0,0,0,0.05)');
-        xf.fillStyle = sheenF;
-        xf.fillRect(0, 0, W, H);
+        xf.shadowColor = 'rgba(20, 20, 26, 0.16)';
+        xf.shadowBlur = 22;
+        xf.shadowOffsetX = 0;
+        xf.shadowOffsetY = 10;
+        drawContainImage(xf, cleanObj.canvas, cardPad + innerPadX, cardPad + innerPadY, drawW, drawH);
+        xf.restore();
+      } else if (loadedImg) {
+        xf.save();
+        roundRectPath(xf, cardPad + innerPadX * 0.45, cardPad + innerPadY * 0.45, cardW - innerPadX * 0.9, cardH - innerPadY * 0.9, Math.round(W * 0.06));
+        xf.clip();
+        drawContainImage(xf, loadedImg, cardPad + innerPadX * 0.45, cardPad + innerPadY * 0.45, cardW - innerPadX * 0.9, cardH - innerPadY * 0.9);
         xf.restore();
       } else {
-        xf.save();
-        roundRectPath(xf, cardPad, cardPad, W - cardPad * 2, H - cardPad * 2, cardRad);
-        xf.clip();
-        if (loadedImg) {
-          drawCoverImage(xf, loadedImg, cardPad, cardPad, W - cardPad * 2, H - cardPad * 2);
-        } else {
-          xf.fillStyle = item.bgColor;
-          xf.fillRect(cardPad, cardPad, W - cardPad * 2, H - cardPad * 2);
-        }
-        const sheenF = xf.createLinearGradient(0, 0, W, 0);
-        sheenF.addColorStop(0, 'rgba(0,0,0,0.06)');
-        sheenF.addColorStop(0.24, 'rgba(255,255,255,0.10)');
-        sheenF.addColorStop(0.5, 'rgba(255,255,255,0)');
-        sheenF.addColorStop(1, 'rgba(0,0,0,0.08)');
-        xf.fillStyle = sheenF;
-        xf.fillRect(cardPad, cardPad, W - cardPad * 2, H - cardPad * 2);
-        xf.restore();
+        xf.fillStyle = item.bgColor;
+        xf.fillRect(cardPad + innerPadX, cardPad + innerPadY, drawW, drawH);
       }
+
+      // Subtle studio light sheen across the card
+      const sheenF = xf.createLinearGradient(0, 0, W, 0);
+      sheenF.addColorStop(0, 'rgba(0,0,0,0.035)');
+      sheenF.addColorStop(0.24, 'rgba(255,255,255,0.12)');
+      sheenF.addColorStop(0.5, 'rgba(255,255,255,0)');
+      sheenF.addColorStop(1, 'rgba(0,0,0,0.045)');
+      xf.fillStyle = sheenF;
+      xf.fillRect(cardPad, cardPad, cardW, cardH);
+      xf.restore();
+
+      // Refined hairline border around the white card frame so it stays crisp on light backdrops too
+      xf.save();
+      roundRectPath(xf, cardPad + 1, cardPad + 1, cardW - 2, cardH - 2, cardRad);
+      xf.strokeStyle = 'rgba(32, 26, 32, 0.10)';
+      xf.lineWidth = 2;
+      xf.stroke();
+      xf.restore();
 
       // ===== BACK TEXTURE (DEWBI-STYLE TECHNICAL SPEC PANEL FOR THE PHONE CASE) =====
       const cb = document.createElement('canvas');
@@ -7624,13 +7684,13 @@
           const enterS2 = clamp((vh - s2R.top) / vh, 0, 1);
           const enterStorm = clamp((vh - stR.top) / vh, 0, 1);
           const enterTransform = trR ? smoothstep(vh * 0.98, vh * 0.42, trR.top) : 0;
-          const exitTransformToBld = shopR ? smoothstep(vh * 0.95, vh * 0.45, shopR.top) : 0;
+          const trStickyShiftY = trR ? Math.min(0, trR.bottom - vh) : 0;
           const enterShop = (shop && shopR) ? clamp((vh - shopR.top) / (vh * 0.85), 0, 1) : 0;
 
-          // Determine if traveller should use live morphing texture
-          const inTransformStage = trR && trR.top < vh * 0.96 && trR.bottom > vh * 0.15 && enterShop <= 0;
+          // Keep #transform active all the way until its sticky frame scrolls off the top of the viewport
+          const inTransformStage = trR && trR.top < vh * 0.96 && trR.bottom > -vh * 0.35 && enterShop <= 0;
           let trCaseX = vw * 0.5;
-          let trCaseY = vh * (isPhone ? 0.54 : 0.56);
+          let trCaseY = vh * (isPhone ? 0.54 : 0.56) + trStickyShiftY;
           let trCaseH = (isPhone ? 290 : 410) * s2Scale * HS;
 
           if (inTransformStage && morphTex) {
@@ -7646,14 +7706,14 @@
             traveller.fMat.map = morphTex;
             traveller.fMat.needsUpdate = true;
 
-            // Update atmospheric aura & subtle bottom subtitle
+            // Keep atmospheric aura & "Thiết kế ốp ngay" CTA solid as #dw-transform-sticky scrolls upward
             if (trAura) {
-              const auraOp = whiteAppear * (1 - exitTransformToBld) * (0.55 + revealArt * 0.45);
+              const auraOp = whiteAppear * (0.55 + revealArt * 0.45);
               trAura.style.opacity = String(auraOp.toFixed(3));
               trAura.style.transform = `translate(-50%, -50%) scale(${(0.85 + revealArt * 0.35).toFixed(3)})`;
             }
             if (trCta) {
-              const ctaVis = smoothstep(0.66, 0.78, pt) * (1 - exitTransformToBld);
+              const ctaVis = smoothstep(0.66, 0.78, pt);
               const showCta = ctaVis > 0.04;
               trCta.classList.toggle('hidden', !showCta);
               if (showCta) {
@@ -7665,7 +7725,7 @@
             // Render 3D Multi-Layer Cosmic Meteor Shower, Galaxy Stardust & Starlight Absorption
             if (fxCtx && fxCanvas) {
               fxCtx.clearRect(0, 0, vw, vh);
-              const stageAlpha = enterTransform * (1 - exitTransformToBld);
+              const stageAlpha = enterTransform;
               if (stageAlpha > 0.01) {
                 const tSec = now * 0.001;
                 const caseW = trCaseH / BH;
@@ -7674,19 +7734,24 @@
                 const settleCalm = 1 - smoothstep(0.76, 0.96, pt);
 
                 fxCtx.save();
+                if (trR && trR.bottom < vh) {
+                  fxCtx.beginPath();
+                  fxCtx.rect(0, 0, vw, Math.max(0, trR.bottom));
+                  fxCtx.clip();
+                }
                 fxCtx.globalCompositeOperation = 'lighter';
 
                 // 0. Subtle Volumetric Cosmic Light Rays descending softly toward the case
                 const rayAl = (0.06 + densityGrow * 0.07) * stageAlpha;
-                const rayGrad = fxCtx.createLinearGradient(vw * 0.25, 0, trCaseX, trCaseY + trCaseH * 0.4);
+                const rayGrad = fxCtx.createLinearGradient(vw * 0.25, trStickyShiftY, trCaseX, trCaseY + trCaseH * 0.4);
                 rayGrad.addColorStop(0, `rgba(96, 165, 250, ${rayAl})`);
                 rayGrad.addColorStop(0.45, `rgba(157, 123, 255, ${rayAl * 0.75})`);
                 rayGrad.addColorStop(0.85, `rgba(245, 216, 142, ${rayAl * 0.55})`);
                 rayGrad.addColorStop(1, 'rgba(0,0,0,0)');
                 fxCtx.fillStyle = rayGrad;
                 fxCtx.beginPath();
-                fxCtx.moveTo(vw * 0.12, 0);
-                fxCtx.lineTo(vw * 0.88, 0);
+                fxCtx.moveTo(vw * 0.12, trStickyShiftY);
+                fxCtx.lineTo(vw * 0.88, trStickyShiftY);
                 fxCtx.lineTo(trCaseX + caseW * 1.15, trCaseY + trCaseH * 0.55);
                 fxCtx.lineTo(trCaseX - caseW * 1.15, trCaseY + trCaseH * 0.55);
                 fxCtx.closePath();
@@ -7702,7 +7767,7 @@
                   const rx = Math.cos(ang) * st.radFrac * maxGalaxyR * persp;
                   const ry = Math.sin(ang) * st.radFrac * maxGalaxyR * 0.66 * persp;
                   const sx = vw * 0.5 + rx;
-                  const sy = vh * 0.46 + ry;
+                  const sy = vh * 0.46 + trStickyShiftY + ry;
                   if (sx < -20 || sx > vw + 20 || sy < -20 || sy > vh + 20) continue;
 
                   // Smooth calm breathing alpha (never chaotic flickering)
@@ -7747,10 +7812,10 @@
                     if (al < 0.015) return;
 
                     const p0x = m.startX * vw;
-                    const p0y = m.startY * vh;
+                    const p0y = m.startY * vh + trStickyShiftY;
                     const twist = Math.sin(tSec * 0.45 + m.phase * 6) * 28;
                     const cpx = m.ctrlX * vw + twist;
-                    const cpy = m.ctrlY * vh;
+                    const cpy = m.ctrlY * vh + trStickyShiftY;
                     const p1x = trCaseX + m.targetOffX * caseW;
                     const p1y = trCaseY + m.targetOffY * trCaseH;
 
@@ -7912,20 +7977,19 @@
           } else if (inTransformStage) {
             const whiteAppear = smoothstep(0.04, 0.22, pt);
             const showcaseRot = smoothstep(0.70, 1.0, pt);
-            const fadeOutBld = 1 - exitTransformToBld;
             const gentleYaw = showcaseRot * Math.sin(now * 0.0018) * 22;
             const gentleBob = Math.sin(now * 0.0022) * 7;
             const heroBoost = 1.0 + showcaseRot * 0.34;
             finalPose = {
               x: trCaseX,
-              y: lerp(vh * 0.88, trCaseY - showcaseRot * (isPhone ? 20 : 14), whiteAppear) + gentleBob - exitTransformToBld * 70,
+              y: lerp(vh * 0.88 + trStickyShiftY, trCaseY - showcaseRot * (isPhone ? 20 : 14), whiteAppear) + gentleBob,
               h: trCaseH * lerp(0.84, heroBoost, whiteAppear),
               rz: Math.sin(now * 0.0014) * (showcaseRot * 3),
               ry: gentleYaw,
               rx: Math.cos(now * 0.0016) * (showcaseRot * 4),
-              z: 30 + showcaseRot * 48 - exitTransformToBld * 140,
-              op: whiteAppear * fadeOutBld,
-              shadow: 0.62 * whiteAppear * fadeOutBld
+              z: 30 + showcaseRot * 48,
+              op: whiteAppear,
+              shadow: 0.62 * whiteAppear
             };
           } else if (enterStorm > 0) {
             const tSt = easeGlide(enterStorm);
