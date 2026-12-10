@@ -326,22 +326,23 @@
     #store-footer-card.footer-light > div:first-child #footer-brand-name {
       color: #201a20 !important;
     }
-    #store-footer-card.footer-light > div:first-child button:not(#footer-studio-link) {
+    #store-footer-card.footer-light > div:first-child button:not(#footer-studio-link):not(#footer-admin-link) {
       color: #201a20 !important;
     }
-    #store-footer-card.footer-light > div:first-child button:not(#footer-studio-link):hover {
+    #store-footer-card.footer-light > div:first-child button:not(#footer-studio-link):not(#footer-admin-link):hover {
       opacity: 0.72;
     }
     #store-footer-card.footer-light > div:first-child li span.rounded-full {
       background-color: rgba(32, 26, 32, 0.08) !important;
       color: #201a20 !important;
     }
-    #store-footer-card.footer-light > div:first-child button[onclick*="navigate('admin')"] {
+    #store-footer-card.footer-light #footer-admin-link {
       background-color: #201a20 !important;
       color: #fbf6f2 !important;
     }
-    #store-footer-card.footer-light > div:first-child button[onclick*="navigate('admin')"]:hover {
+    #store-footer-card.footer-light #footer-admin-link:hover {
       background-color: #352b35 !important;
+      color: #fbf6f2 !important;
       opacity: 1;
     }
 
@@ -855,7 +856,7 @@
             <li class="flex items-start gap-2.5"><span class="w-7 h-7 rounded-full bg-white/10 text-[#f2cd78] flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i></span><span>68 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</span></li>
             <li class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-white/10 text-[#f4b9a0] flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-3.5 h-3.5"></i></span><span>Hotline: 1900 8868 (8:30 – 21:30)</span></li>
             <li class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-white/10 text-[#eea9bf] flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-3.5 h-3.5"></i></span><span id="footer-contact-email">cskh@casestudio.vn</span></li>
-            <li class="pt-1"><button type="button" onclick="navigate('admin')" class="text-xs px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition font-medium">Đăng nhập Quản trị (/admin)</button></li>
+            <li class="pt-1"><button type="button" id="footer-admin-link" onclick="navigate('admin')" class="text-xs px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition font-medium">Đăng nhập Quản trị (/admin)</button></li>
           </ul>
         </div>
       </div>
